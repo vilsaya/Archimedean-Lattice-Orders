@@ -1,6 +1,6 @@
-
 \documentclass[11pt,a4paper]{article}
 
+\usepackage{enumitem}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
@@ -19,6 +19,7 @@ urlcolor=blue]{hyperref}
 \theoremstyle{definition}
 \newtheorem{problem}[theorem]{Problem}
 \newtheorem{definition}[theorem]{Definition}
+\usepackage{indentfirst}
 
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -36,7 +37,11 @@ urlcolor=blue]{hyperref}
 \title{A Torsion-Free Abelian Group with No
 	Archimedean Lattice Order}
 
-\author{Yanqiao Jia\thanks{E-mail: \href{mailto:jiayq@buaa.edu.cn}{jiayq@buaa.edu.cn}}\\[4pt]}
+\author{
+	Yanqiao Jia\thanks{E-mail:
+		\href{mailto:jiayq@buaa.edu.cn}{jiayq@buaa.edu.cn}},
+	Xufeng Zhang, Yichuan Yang\thanks{Corresponding author.}
+}
 \date{December 13, 2026}
 
 \begin{document}
@@ -87,10 +92,10 @@ urlcolor=blue]{hyperref}
 	Levi~\cite{Levi1942} asserts that an abelian group
 	admits a translation-invariant total order if and
 	only if it is torsion-free.
-	Since every total order is a lattice order,
-	torsion-freeness is also a necessary and sufficient
-	condition for an abelian group to admit a compatible
-	lattice order.
+	Since every totally ordered group is a lattice-ordered
+	group and every lattice-ordered group is torsion-free,
+	an abelian group admits a lattice order if and only if
+	it is torsion-free.
 	
 	The situation becomes considerably more delicate
 	when the order is required to be Archimedean.
@@ -173,7 +178,7 @@ urlcolor=blue]{hyperref}
 		Let $\CC=2^{\aleph_0}$ and let $\CC^+$
 		denote its successor cardinal.
 		Then the following statements hold.
-		\begin{enumerate}
+		\begin{enumerate}[label=(\arabic*)]
 			\item Every torsion-free abelian group of
 			cardinality at most $\CC$ admits an
 			Archimedean total order, and hence an
@@ -194,17 +199,16 @@ urlcolor=blue]{hyperref}
 	The main contribution of the paper is the
 	second assertion.
 	
-	The proof proceeds by encoding a family of
-	rational linear maps into the divisibility
-	structure of a torsion-free abelian group.
-	The construction ensures that, under any
-	hypothetical Archimedean lattice order,
-	certain prescribed rational subspaces must
-	be sublattices of the rational hull.
-	A rigidity property of graphs of linear maps
-	then forces a rational subspace of cardinality
-	$\CC^+$ to be totally ordered, contradicting
-	H\"older's theorem.
+	The proof proceeds by encoding a family of rational
+	linear maps into the divisibility structure of a
+	torsion-free abelian group.
+	Using divisibility by distinct primes, we ensure
+	that, under any hypothetical Archimedean lattice
+	order, certain prescribed rational subspaces
+	must be $\ell$-subgroups of the rational hull.
+	These constraints then force a rational subspace
+	of cardinality $\CC^+$ to be totally ordered,
+	contradicting H\"older's theorem.
 	
 	Throughout this paper, all groups are assumed
 	to be abelian and are written additively.
@@ -226,27 +230,30 @@ urlcolor=blue]{hyperref}
 	x\leq 0.
 	\]
 	
+	By H\"older's theorem~\cite{Holder1901}, every
+	Archimedean totally ordered group is isomorphic,
+	as an ordered group, to an ordered subgroup of
+	$(\R,+)$. In particular, every such group has
+	cardinality at most $\CC$.
+	
 	For an element $a$ of an $\ell$-group, write
 	\[
 	a^+=a\vee 0,\qquad
 	a^-=(-a)\vee 0,\qquad
-	|a|=a^++a^-.
+	|a|=a^++a^-=a\vee(-a).
 	\]
 	We say that two elements $a$ and $b$ are
 	\emph{disjoint}, and write $a\perp b$, if
-	\[
-	|a|\wedge |b|=0.
-	\]
-	For a torsion-free abelian group $G$,
-	its rational hull $\Q\otimes_{\Z}G$ will
-	also be denoted by $\Q G$, with $G$
-	identified with its canonical image.
+	$|a|\wedge |b|=0$.
 	
-	We first collect the elementary properties
-	of lattice-ordered groups that will be used
-	in the proof.
-	For general background on lattice-ordered
-	groups, we refer to~\cite{AndersonFeil1988}.
+	For a torsion-free abelian group $G$, we denote
+	its rational hull $\Q\otimes_{\Z}G$ by $\Q G$
+	and identify $G$ with its canonical image.
+	
+		We first collect some standard facts about
+	$\ell$-groups that will be used in the proof.
+	For general background on $\ell$-groups,
+	we refer to~\cite{AndersonFeil1988}.
 	
 	\begin{lemma}\label{lem:elementary}
 		Let $G$ be an $\ell$-group.
@@ -276,102 +283,22 @@ urlcolor=blue]{hyperref}
 	\end{lemma}
 	
 	\begin{proof}
-		Translation invariance gives
-		\[
-		a^+=a+(-a)^+=a+a^-,
-		\]
-		and hence $a=a^+-a^-$.
-		Moreover,
-		\[
-		a^+\wedge a^-
-		=a^-+(a\wedge 0)
-		=0.
-		\]
-		
-		For $u,v\geq 0$ and $0\leq w\leq u+v$,
-		we have
-		\[
-		w=(w\wedge u)+(w-u)^+,
-		\]
-		where
-		\[
-		0\leq w\wedge u\leq u,
-		\qquad
-		0\leq (w-u)^+\leq v.
-		\]
-		Iterating this decomposition shows that
-		\[
-		u\wedge v=0
-		\quad\Longrightarrow\quad
-		mu\wedge nv=0
-		\]
-		for all positive integers $m,n$.
-		
-		Indeed, any common nonnegative lower bound
-		of $mu$ and $nv$ can first be decomposed into
-		$m$ nonnegative elements bounded by $u$.
-		Each of these elements is also bounded by
-		$nv$ and can therefore be decomposed into
-		$n$ nonnegative elements bounded by $v$.
-		Every resulting element is bounded by both
-		$u$ and $v$ and must consequently be zero.
-		
-		Applying this observation to $a^+$ and $a^-$
-		and using the identity
-		\[
-		(u-v)^+=u-(u\wedge v)
-		\qquad (u,v\geq 0),
-		\]
-		we obtain
-		\[
-		(na)^+
-		=(na^+-na^-)^+
-		=na^+.
-		\]
-		Similarly, $(na)^-=na^-$, which gives
-		$|na|=n|a|$.
-		These identities also imply that multiplication
-		by a positive integer preserves and reflects
-		the order.
-		
-		Since
-		\[
-		a\vee(-a)
-		=-a+(2a)^+
-		=a^++a^-,
-		\]
-		we have $|a|=a\vee(-a)$.
-		The triangle inequality
-		\eqref{eq:triangle} follows immediately.
-		
-		Furthermore,
-		\[
-		a\leq b^++|a-b|,
-		\]
-		and the right-hand side is nonnegative.
-		Thus
-		\[
-		a^+\leq b^++|a-b|.
-		\]
-		Interchanging $a$ and $b$ yields
-		\[
-		b^+\leq a^++|a-b|.
-		\]
-		Together, these inequalities imply
-		\eqref{eq:lipschitz}.
-		
-		Finally, the assertion concerning
-		$\ell$-subgroups follows from
-		\[
-		a\vee b=b+(a-b)^+,
-		\qquad
-		a\wedge b=-((-a)\vee(-b)).
-		\]
+		By the classical representation theorem
+		for abelian $\ell$-groups
+		\cite[Chapter~XIV, Theorem~13]{Birkhoff1948},
+		$G$ is isomorphic, as an $\ell$-group, to a
+		subdirect product of totally ordered abelian
+		groups. The stated identities, inequalities
+		and properties of integer multiplication
+		follow by coordinatewise verification.
+		The assertion concerning $\ell$-subgroups
+		follows from the identities
+		$a\vee b=b+(a-b)^+$ and
+		$a\wedge b=a-(a-b)^+$.
 	\end{proof}
 	
-	The following observation allows us to work
-	in the rational hull of a group equipped
-	with a hypothetical Archimedean lattice order.
+		The following lemma allows us to work in the
+	rational hull of an $\ell$-group.
 	
 	\begin{lemma}\label{lem:rational-hull}
 		Every lattice order on a torsion-free abelian
@@ -387,76 +314,43 @@ urlcolor=blue]{hyperref}
 	\end{lemma}
 	
 	\begin{proof}
-		Every element of $V$ can be written as
-		$g/m$, where $g\in G$ and $m$ is a positive
-		integer.
-		Define
-		\[
-		\frac{g}{m}\leq\frac{h}{n}
-		\quad\Longleftrightarrow\quad
-		ng\leq mh.
-		\]
-		By Lemma~\ref{lem:elementary},
-		multiplication by a positive integer
-		preserves and reflects the order.
-		Consequently, the definition is independent
-		of the representations of the two fractions
-		and determines a translation-invariant
-		partial order on $V$ extending that of $G$.
+		The existence and uniqueness of the extended
+		lattice order, as well as the preservation of
+		the Archimedean property, are classical;
+		see~\cite[Section~5, p.~401]{Conrad1973}.
+		It remains to verify the additional assertions.
 		
-		Taking a common positive denominator,
-		we define
-		\[
-		\frac{g}{m}\vee\frac{h}{n}
-		=\frac{ng\vee mh}{mn},
-		\qquad
-		\frac{g}{m}\wedge\frac{h}{n}
-		=\frac{ng\wedge mh}{mn}.
-		\]
-		These are respectively the least upper
-		bound and the greatest lower bound of
-		the two elements.
-		In particular,
+		By Lemma~\ref{lem:elementary}, multiplication
+		by a positive integer is order-preserving
+		and order-reflecting on $V$. Since $V=\Q G$ is a rational vector space,
+		multiplication by a positive integer is bijective
+		and hence an order automorphism of $V$.
+		Taking inverses and compositions, we see that
+		multiplication by any positive rational number
+		is also an order automorphism of $V$.
+		In particular, for every $g\in G$ and every
+		positive integer $m$, we have
 		\begin{equation}\label{eq:rational-positive}
 			\left(\frac{g}{m}\right)^+
 			=\frac{g^+}{m}.
 		\end{equation}
-		Uniqueness follows from the fact that any
-		lattice order extending the given order
-		must satisfy
-		\[
-		\frac{g}{m}\geq 0
-		\quad\Longleftrightarrow\quad
-		g\geq 0.
-		\]
 		
-		Suppose now that $G$ is Archimedean and that
-		$x,y\in V$ satisfy
-		\[
-		nx\leq y
-		\qquad\text{for every }n\geq 1.
-		\]
-		Choose a positive integer $m$ such that
-		$mx,my\in G$.
-		Then
-		\[
-		n(mx)\leq my
-		\qquad\text{for every }n\geq 1.
-		\]
-		The Archimedean property of $G$ implies
-		$mx\leq 0$, and hence $x\leq 0$.
-		
-		The remaining assertions follow by clearing
-		denominators and applying
-		Lemma~\ref{lem:elementary}.
+		Finally, suppose that $x,y\in V$ satisfy
+		$x\perp y$. For any $\lambda,\mu\in\Q$,
+		choose a positive integer $n$ such that
+		$n\lambda,n\mu\in\Z$.
+		By Lemma~\ref{lem:elementary}, we have
+		$(n\lambda)x\perp(n\mu)y$.
+		Since multiplication by $1/n$ is an order
+		automorphism of $V$, it follows that
+		$\lambda x\perp\mu y$.
 	\end{proof}
 	
-	We next establish the key rigidity property
-	underlying our construction.
-	It concerns a family of subspaces that are
-	graphs of rational linear maps.
-	Importantly, no compatibility between these
-	linear maps and the lattice order is assumed.
+	The following lemma shows how the closure of
+	certain rational subspaces under positive parts
+	imposes restrictions on a rational linear map.
+	No compatibility between the linear maps and
+	the lattice order is assumed.
 	
 	\begin{lemma}\label{lem:graph-rigidity}
 		Let $V$ be a rational vector space whose
@@ -483,152 +377,152 @@ urlcolor=blue]{hyperref}
 	\end{lemma}
 	
 	\begin{proof}
-		Fix $x\in X$ such that $x\perp Tx$.
-		For $q,r\in\Z$, put
-		\[
-		h(q,r)=(j(x)+qTx+rx)^+.
-		\]
-		Consider the mixed difference
-		\[
-		D=h(q,r)-h(q,0)-h(0,r)+h(0,0).
-		\]
-		By the inequality \eqref{eq:lipschitz},
-		\begin{align*}
-			|D|
-			&\leq
-			|h(q,r)-h(q,0)|
-			+|h(0,r)-h(0,0)|\\
-			&\leq 2|rx|.
-		\end{align*}
-		Similarly,
-		\begin{align*}
-			|D|
-			&\leq
-			|h(q,r)-h(0,r)|
-			+|h(q,0)-h(0,0)|\\
-			&\leq 2|qTx|.
-		\end{align*}
-		Since $x\perp Tx$, the two upper bounds
-		are disjoint by
-		Lemma~\ref{lem:elementary}.
-		It follows that $D=0$, that is,
-		\begin{equation}\label{eq:mixed-difference}
-			h(q,r)-h(q,0)-h(0,r)+h(0,0)=0.
-		\end{equation}
+		Fix $x\in X$ with $x\perp Tx$. For $q,r\in\mathbb Z$, put
+		$h(q,r)=(j(x)+qTx+rx)^+$.
 		
-		By the assumption on $L_{q,r}$, there exists
-		a unique element $t_{q,r}\in X$ such that
+		\medskip
+		\noindent\textbf{Step 1.}
+		We show that there exist fixed elements $u,v,w\in V$,
+		independent of $q$ and $r$, such that
+		$h(q,0)=u+qv+q^2w$ for every $q\in\mathbb Z$.
+		
+		Put $D=h(q,r)-h(q,0)-h(0,r)+h(0,0)$.
+		By \eqref{eq:lipschitz} and \eqref{eq:triangle}, we have
 		\[
-		h(q,r)
-		=j(t_{q,r})+qTt_{q,r}+rt_{q,r}.
+		\begin{aligned}
+			|D|
+			&\leq |h(q,r)-h(q,0)|+|h(0,r)-h(0,0)|\\
+			&\leq 2|rx|.
+		\end{aligned}
 		\]
-		Put
+		Similarly, regrouping the four terms gives
 		\[
-		t=t_{0,0},\qquad
-		a_q=t_{q,0}-t,\qquad
-		b_r=t_{0,r}-t.
+		\begin{aligned}
+			|D|
+			&\leq |h(q,r)-h(0,r)|+|h(q,0)-h(0,0)|\\
+			&\leq 2|qTx|.
+		\end{aligned}
 		\]
-		Comparing the $Y$-components in
-		\eqref{eq:mixed-difference}, we obtain
+		Since $x\perp Tx$, it follows from
+		Lemma~\ref{lem:elementary} that
+		$0\leq |D|\leq 2|rx|\wedge 2|qTx|=0$.
+		Consequently,
 		\[
-		t_{q,r}=t+a_q+b_r.
+		h(q,r)+h(0,0)=h(q,0)+h(0,r).
 		\]
-		Substituting this identity into
-		\eqref{eq:mixed-difference} and comparing
-		the $X$-components gives
+		
+		Since $j(x)+qTx+rx\in L_{q,r}$ and $L_{q,r}$ is closed
+		under positive parts, we have $h(q,r)\in L_{q,r}$.
+		Thus there exists a unique $t_{q,r}\in X$ such that
 		\[
-		qTb_r+ra_q=0.
+		h(q,r)=j(t_{q,r})+qTt_{q,r}+rt_{q,r},
 		\]
-		In particular, taking $r=1$, we have
+		where uniqueness follows from $X\cap Y=\{0\}$ and
+		the injectivity of $j$.
+		
+		Put $t=t_{0,0}$, $a_q=t_{q,0}-t$ and $b_r=t_{0,r}-t$.
+		Substituting the corresponding expressions for
+		$h(q,r)$, $h(0,0)$, $h(q,0)$ and $h(0,r)$ into
+		$h(q,r)+h(0,0)=h(q,0)+h(0,r)$, we obtain
 		\[
-		a_q=qa,
-		\qquad
-		a=-Tb_1.
+		\begin{aligned}
+			&\underbrace{j(t_{q,r})+j(t)}_{\in Y}
+			+\underbrace{qTt_{q,r}+rt_{q,r}}_{\in X}\\
+			={}&\underbrace{j(t+a_q)+j(t+b_r)}_{\in Y}
+			+\underbrace{qT(t+a_q)+r(t+b_r)}_{\in X}.
+		\end{aligned}
 		\]
-		Therefore,
-		\begin{align*}
+		Since $X\cap Y=\{0\}$, every element of $X+Y$ has a unique
+		decomposition as a sum of an element of $X$ and an element
+		of $Y$. Equating the $Y$-components on both sides gives
+		$j(t_{q,r})+j(t)=j(t+a_q)+j(t+b_r)$.
+		By the linearity and injectivity of $j$, we obtain
+		$t_{q,r}=t+a_q+b_r$.
+		Similarly, equating the $X$-components gives
+		\[
+		qTt_{q,r}+rt_{q,r}=qT(t+a_q)+r(t+b_r).
+		\]
+		Substituting $t_{q,r}=t+a_q+b_r$ into this equality
+		and simplifying yields $qTb_r+ra_q=0$.
+		In particular, taking $r=1$ gives $a_q=qa$, where
+		$a=-Tb_1$. Thus $t_{q,0}=t+qa$, and hence
+		\[
+		\begin{aligned}
 			h(q,0)
 			&=j(t+qa)+qT(t+qa)\\
 			&=j(t)+q(j(a)+Tt)+q^2Ta.
-		\end{align*}
-		Writing
-		\[
-		u=j(t),\qquad
-		v=j(a)+Tt,\qquad
-		w=Ta,
+		\end{aligned}
 		\]
-		we obtain
-		\begin{equation}\label{eq:quadratic}
-			h(q,0)=u+qv+q^2w
-			\qquad(q\in\Z).
+		Writing $u=j(t)$, $v=j(a)+Tt$ and $w=Ta$, we obtain
+		\begin{equation}\label{eq:graph-polynomial}
+			h(q,0)=u+qv+q^2w\qquad(q\in\mathbb Z).
 		\end{equation}
+		Note that $t=t_{0,0}$ and $a=-Tb_1$ are independent
+		of the parameters $q$ and $r$, and hence so are $u,v,w$.
 		
-		On the other hand, by
-		\eqref{eq:lipschitz},
+		\medskip
+		\noindent\textbf{Step 2.}
+		Using \eqref{eq:lipschitz}, the nonnegativity of $h(q,0)$
+		and the Archimedean property, we show successively
+		that $w=0$ and $v=0$ in \eqref{eq:graph-polynomial},
+		and hence $h(q,0)=u$ for every $q\in\mathbb Z$.
+		
+		Since $u=h(0,0)=(j(x))^+$, it follows from
+		\eqref{eq:lipschitz} and \eqref{eq:integer-multiplication}
+		that $|h(\pm n,0)-u|\leq n|Tx|$ for every positive
+		integer $n$. On the other hand, by
+		\eqref{eq:graph-polynomial}, we have
+		$h(n,0)+h(-n,0)-2u=2n^2w$. Hence, by
+		\eqref{eq:integer-multiplication} and \eqref{eq:triangle},
 		\[
-		|h(\pm n,0)-u|
-		\leq n|Tx|
-		\]
-		for every positive integer $n$.
-		Combining this with \eqref{eq:quadratic},
-		we obtain
-		\begin{align*}
+		\begin{aligned}
 			2n^2|w|
 			&=|h(n,0)+h(-n,0)-2u|\\
-			&\leq
-			|h(n,0)-u|+|h(-n,0)-u|\\
+			&\leq |h(n,0)-u|+|h(-n,0)-u|\\
 			&\leq 2n|Tx|.
-		\end{align*}
-		Since multiplication by positive integers
-		reflects the order,
-		\[
-		n|w|\leq |Tx|
-		\qquad\text{for every }n\geq 1.
+		\end{aligned}
 		\]
-		The Archimedean property implies $w=0$.
+		By Lemma~\ref{lem:elementary}, multiplication by a
+		positive integer reflects the order, so
+		$n|w|\leq |Tx|$ for every positive integer $n$.
+		The Archimedean property therefore implies $|w|\leq0$,
+		and hence $w=0$.
 		
-		It follows from \eqref{eq:quadratic} that
+		Consequently, \eqref{eq:graph-polynomial} reduces to
+		$h(q,0)=u+qv$ for every $q\in\mathbb Z$.
+		Since $h(q,0)\geq0$, we have $u+nv\geq0$ and
+		$u-nv\geq0$ for every positive integer $n$.
+		It follows from \eqref{eq:integer-multiplication} that
 		\[
-		u\pm nv=h(\pm n,0)\geq 0
-		\qquad(n\geq 1).
+		n|v|=nv\vee(-nv)\leq u.
 		\]
-		Hence
-		\[
-		n|v|\leq u
-		\qquad\text{for every }n\geq 1,
-		\]
-		and another application of the Archimedean
-		property gives $v=0$.
+		By the Archimedean property, $|v|\leq0$, and hence $v=0$.
+		Therefore,
+		\begin{equation}\label{eq:graph-constancy}
+			h(q,0)=u\qquad(q\in\mathbb Z).
+		\end{equation}
 		
-		Consequently,
+		\medskip
+		\noindent\textbf{Step 3.}
+		We show that \eqref{eq:graph-constancy} implies
+		$n|Tx|\leq u-j(x)$ for every positive integer $n$,
+		from which $Tx=0$ follows by the Archimedean property.
+		
+		By the definition of $h(q,0)$ and \eqref{eq:graph-constancy},
+		we have
 		\[
-		h(q,0)=u
-		\qquad\text{for every }q\in\Z.
+		j(x)+qTx\leq (j(x)+qTx)^+=h(q,0)=u
 		\]
-		Since
+		for every $q\in\mathbb Z$. In particular, taking
+		$q=n$ and $q=-n$ gives $nTx\leq u-j(x)$ and
+		$-nTx\leq u-j(x)$ for every positive integer $n$.
+		Therefore, by \eqref{eq:integer-multiplication},
 		\[
-		j(x)\pm nTx
-		\leq (j(x)\pm nTx)^+
-		=h(\pm n,0)=u,
+		n|Tx|=nTx\vee(-nTx)\leq u-j(x).
 		\]
-		we conclude that
-		\[
-		n|Tx|\leq u-j(x)
-		\qquad\text{for every }n\geq 1.
-		\]
-		The Archimedean property now yields $Tx=0$,
-		as required.
+		A final application of the Archimedean property gives
+		$|Tx|\leq0$, and hence $Tx=0$, as desired.
 	\end{proof}
-	
-	\begin{remark}
-		The comparison of components in the proof of
-		Lemma~\ref{lem:graph-rigidity} is purely
-		algebraic.
-		In particular, neither $X$ nor $Y$ is
-		required to be an order ideal, and the
-		corresponding algebraic projections need
-		not preserve lattice operations.
-	\end{remark}
 	
 	We now construct a sufficiently large family
 	of linear maps to which
@@ -636,126 +530,150 @@ urlcolor=blue]{hyperref}
 	simultaneously.
 	
 	\begin{lemma}\label{lem:operators}
-		Let $\kappa=\CC^+$, regarded as an initial
-		ordinal, and put
+		Let $\kappa=\CC^+$ be the successor cardinal of
+		the continuum $\CC=2^{\aleph_0}$, regarded as an
+		initial ordinal. Put
 		\[
 		F=\bigoplus_{\alpha<\kappa}\Z e_\alpha,
 		\qquad
-		X=\Q F
-		=\bigoplus_{\alpha<\kappa}\Q e_\alpha.
+		\Q F=\bigoplus_{\alpha<\kappa}\Q e_\alpha,
 		\]
-		For each nonzero $x\in X$, let
-		\[
-		\ell(x)=\max\supp(x).
-		\]
-		Then there exists a family
-		\[
-		(T_\eta)_{\eta\in 2^{\N}}
-		\]
-		of rational linear maps from $X$ to $X$
-		such that:
-		\begin{enumerate}
+		where $e_\alpha$ denotes the vector whose
+		$\alpha$-th coordinate is $1$ and whose other
+		coordinates are $0$.
+		For each nonzero $x=(x_\alpha)_{\alpha<\kappa}\in X$,
+		put $\ell(x)=\max\supp(x)$, where
+		$\supp(x)=\{\alpha<\kappa:x_\alpha\neq0\}$.
+		
+		Then there exists a family of $\Q$-linear maps
+		$(T_\eta)_{\eta\in 2^{\N}}$ from $X$ to $X$,
+		where $2^{\N}=\{0,1\}^{\N}$, such that:
+		\begin{enumerate}[label=(\arabic*)]
 			\item $T_\eta(F)\subseteq F$ for every
-			$\eta\in 2^{\N}$;
+			$\eta\in 2^{\N}$.
 			
-			\item whenever $x,y\in X\setminus\{0\}$
-			satisfy $\ell(x)\geq\ell(y)$, there
-			exists $\eta\in 2^{\N}$ such that
-			\[
-			T_\eta x\in\Q y\setminus\{0\}.
-			\]
+			\item Whenever $x,y\in X\setminus\{0\}$ satisfy
+			$\ell(x)\geq\ell(y)$, there exists
+			$\eta\in 2^{\N}$ such that
+			$T_\eta x\in\Q y\setminus\{0\}$.
 		\end{enumerate}
 	\end{lemma}
 	
 	\begin{proof}
-		For every $\alpha<\kappa$, choose a family
+		\textbf{Step 1.}
+		We construct a family of $\Q$-linear maps
+		$T_{E,p,\xi}:\Q F\to\Q F$ by prescribing their values
+		on the basis $\{e_\alpha:\alpha<\kappa\}$.
+		
+		For each $\alpha<\kappa$, since $\kappa=\CC^+$,
+		we have $|\alpha+1|\leq\CC$. Every element of
+		$\bigoplus_{\beta\leq\alpha}\Z e_\beta$ is a finite
+		integer linear combination of the basis elements
+		$e_\beta$ with $\beta\leq\alpha$. Hence
 		\[
-		(v_{\alpha,\xi})_{\xi<\CC}
-		\]
-		enumerating, with repetitions allowed,
-		all elements of the subgroup
-		\[
-		\bigoplus_{\beta\leq\alpha}\Z e_\beta.
-		\]
-		Such an enumeration exists because
-		\[
-		|\alpha+1|\leq\CC
-		\]
-		and, consequently,
-		\[
-		\left|
-		\bigoplus_{\beta\leq\alpha}\Z e_\beta
-		\right|
+		\left|\bigoplus_{\beta\leq\alpha}\Z e_\beta\right|
+		\leq\sum_{n<\omega}|\alpha+1|^n\cdot\aleph_0^n
 		\leq\CC.
 		\]
+		We may therefore choose a family
+		$(v_{\alpha,\xi})_{\xi<\CC}$ enumerating, with
+		repetitions allowed, all elements of
+		$\bigoplus_{\beta\leq\alpha}\Z e_\beta$.
 		
-		Since $2^{\CC}\geq\CC^+$, we may choose
+		Since $2^{\CC}\geq\CC^+=\kappa$, we may also choose
 		pairwise distinct functions
-		\[
-		d_\alpha:\CC\longrightarrow\{0,1\}
-		\qquad(\alpha<\kappa).
-		\]
+		$d_\alpha:\CC\to\{0,1\}$ for $\alpha<\kappa$.
+		For each finite subset $E\subseteq\CC$, each function
+		$p:E\to\{0,1\}$, and each $\xi<\CC$, define a
+		$\Q$-linear map $T_{E,p,\xi}:\Q F\to\Q F$ by
+		prescribing its values on the basis as follows:
+		\begin{equation}\label{eq:operator-definition}
+			T_{E,p,\xi}e_\alpha
+			=
+			\begin{cases}
+				v_{\alpha,\xi}, & \text{if }d_\alpha|_E=p,\\
+				0, & \text{otherwise}.
+			\end{cases}
+		\end{equation}
+		These values uniquely determine a $\Q$-linear map
+		on $\Q F$.
 		
-		For each finite subset $E\subseteq\CC$,
-		each function $p:E\to\{0,1\}$, and each
-		$\xi<\CC$, define a rational linear map
-		$T_{E,p,\xi}:X\to X$ by prescribing its
-		values on the basis:
+		\medskip
+		\noindent\textbf{Step 2.}
+		We show that every $T_{E,p,\xi}$ maps $F$ into itself
+		and that the set of triples $(E,p,\xi)$ has cardinality
+		$\CC$, so that the family can be indexed by $2^{\N}$.
+		
+		By \eqref{eq:operator-definition},
+		$T_{E,p,\xi}e_\alpha\in F$ for every $\alpha<\kappa$.
+		Since every element of $F$ is a finite integer linear
+		combination of these basis elements, the linearity
+		of $T_{E,p,\xi}$ gives $T_{E,p,\xi}(F)\subseteq F$.
+		
+		For each nonnegative integer $n$, there are at most
+		$\CC^n$ finite subsets $E\subseteq\CC$ of cardinality
+		$n$, exactly $2^n$ functions $p:E\to\{0,1\}$ for each
+		such $E$, and $\CC$ choices of $\xi$. Thus the number
+		of triples $(E,p,\xi)$ is at most
 		\[
-		T_{E,p,\xi}e_\alpha
+		\sum_{n<\omega}\CC^n\cdot 2^n\cdot\CC=\CC.
+		\]
+		On the other hand, fixing $E=\varnothing$ and varying
+		$\xi<\CC$ gives $\CC$ distinct triples. Hence the set
+		of triples has cardinality exactly $\CC$.
+		Since $|2^{\N}|=\CC$, the resulting family can be
+		reindexed as $(T_\eta)_{\eta\in 2^{\N}}$,
+		which satisfies condition~(1).
+		
+		\medskip
+		\noindent\textbf{Step 3.}
+		We verify condition~(2), namely, that for any
+		$x,y\in\Q F\setminus\{0\}$ with $\ell(x)\geq\ell(y)$,
+		there exists a triple $(E,p,\xi)$ such that
+		$T_{E,p,\xi}x\in\Q y\setminus\{0\}$.
+		
+		Put $\alpha=\ell(x)$ and write
+		$x=\sum_{\beta\in\supp(x)}x_\beta e_\beta$.
+		In particular, $x_\alpha\neq0$.
+		Since the functions $d_\beta$ are pairwise distinct,
+		for each $\beta\in\supp(x)\setminus\{\alpha\}$,
+		we may choose $\gamma_\beta<\CC$ such that
+		$d_\alpha(\gamma_\beta)\neq d_\beta(\gamma_\beta)$.
+		Put
+		\[
+		E=\{\gamma_\beta:
+		\beta\in\supp(x)\setminus\{\alpha\}\}.
+		\]
+		Then $E$ is finite and $d_\alpha|_E\neq d_\beta|_E$
+		for every $\beta\in\supp(x)\setminus\{\alpha\}$.
+		Setting $p=d_\alpha|_E$, we obtain from
+		\eqref{eq:operator-definition} that
+		\[
+		T_{E,p,\xi}e_\beta
 		=
 		\begin{cases}
-			v_{\alpha,\xi},
-			&\text{if }d_\alpha|_E=p,\\
-			0,
-			&\text{otherwise}.
+			v_{\alpha,\xi}, & \text{if }\beta=\alpha,\\
+			0, & \text{otherwise},
 		\end{cases}
+		\qquad \beta\in\supp(x).
 		\]
-		Clearly,
-		\[
-		T_{E,p,\xi}(F)\subseteq F.
-		\]
-		There are exactly $\CC$ triples
-		$(E,p,\xi)$, so the resulting indexed family
-		may be reindexed by $2^{\N}$.
+		Consequently, by linearity,
+		$T_{E,p,\xi}x=x_\alpha v_{\alpha,\xi}$ for every
+		$\xi<\CC$.
 		
-		To establish the second assertion, let
-		$x,y\in X\setminus\{0\}$ satisfy
-		$\ell(x)\geq\ell(y)$, and put
-		$\alpha=\ell(x)$.
-		Write
+		Choose a positive integer $m$ such that $my\in F$.
+		Since $\ell(y)\leq\alpha$ and multiplication by $m$
+		does not change the support of $y$, we have
+		$my\in\bigoplus_{\beta\leq\alpha}\Z e_\beta$.
+		By the choice of the family $(v_{\alpha,\xi})_{\xi<\CC}$,
+		there exists $\xi<\CC$ such that $v_{\alpha,\xi}=my$.
+		For this choice of $\xi$, we obtain
 		\[
-		x=\sum_{\beta\in\supp(x)}x_\beta e_\beta.
+		T_{E,p,\xi}x=x_\alpha v_{\alpha,\xi}
+		=x_\alpha my\in\Q y\setminus\{0\},
 		\]
-		Since the functions $d_\beta$ are pairwise
-		distinct and $\supp(x)$ is finite, there
-		exists a finite subset $E\subseteq\CC$
-		such that
-		\[
-		d_\alpha|_E\neq d_\beta|_E
-		\qquad
-		\bigl(\beta\in\supp(x)\setminus\{\alpha\}\bigr).
-		\]
-		Set $p=d_\alpha|_E$.
-		
-		Choose a positive integer $m$ such that
-		$my\in F$.
-		Since $\ell(y)\leq\alpha$, we have
-		\[
-		my\in
-		\bigoplus_{\beta\leq\alpha}\Z e_\beta.
-		\]
-		There is therefore some $\xi<\CC$ with
-		$v_{\alpha,\xi}=my$.
-		For the corresponding map,
-		\[
-		T_{E,p,\xi}x=x_\alpha my.
-		\]
-		As $x_\alpha\neq 0$ and $y\neq 0$, this
-		proves
-		\[
-		T_{E,p,\xi}x\in\Q y\setminus\{0\}.
-		\]
+		where the last inclusion follows from $x_\alpha\neq0$,
+		$m>0$ and $y\neq0$. This proves condition~(2).
 	\end{proof}
 	
 	The next lemma explains how prime divisibility
@@ -797,376 +715,412 @@ urlcolor=blue]{hyperref}
 	
 	\begin{proof}
 		Fix $M\in\mathcal M$ and put $p=p_M$.
-		Since $p^{-n}M\subseteq G$ for every
-		positive integer $n$, we have
-		\[
-		M\subseteq p^nG
-		\qquad(n\geq 1).
-		\]
-		Consequently,
-		\[
-		M\subseteq D_p(G).
-		\]
+		Since $p^{-n}M\subseteq G$ for every positive integer $n$,
+		we have $M\subseteq p^nG$ for every $n\geq1$, and hence
+		$M\subseteq D_p(G)$.
+		Thus, to establish \eqref{eq:divisibility-recovery},
+		it remains to prove that $D_p(G)\subseteq\Q M$.
 		
-		Since $M$ is a direct summand of $B$,
-		there exists a subgroup $C$ such that
+		Since $M$ is a direct summand of $B$, there exists a
+		subgroup $C$ such that $B=M\oplus C$.
+		As a subgroup of the free abelian group $B$, the group
+		$C$ is itself free abelian.
+		Moreover, taking rational spans gives
+		$V=\Q M\oplus\Q C$.
+		Let $\pi:V\to\Q C$ be the rational linear projection
+		associated with this decomposition.
+		Then $\pi(B)=C$ and $\ker\pi=\Q M$.
+		Therefore, proving $D_p(G)\subseteq\Q M$ is equivalent
+		to proving that
 		\[
-		B=M\oplus C.
+		\pi(D_p(G))=\{0\}.
 		\]
-		The subgroup $C$ is free abelian.
-		Let
+		Since
 		\[
-		\pi:V\longrightarrow\Q C
+		\pi(D_p(G))
+		=\pi\left(\bigcap_{n\geq1}p^nG\right)
+		\subseteq\bigcap_{n\geq1}p^n\pi(G),
 		\]
-		be the rational linear projection associated
-		with the decomposition
+		it suffices to show that
+		$\bigcap_{n\geq1}p^n\pi(G)=\{0\}$.
+		To this end, put
 		\[
-		V=\Q M\oplus\Q C.
+		\Z_{(p)}=\left\{\frac{a}{b}\in\Q:
+		a,b\in\Z,\ b\neq0,\ p\nmid b\right\},
 		\]
-		In particular, $\pi(B)=C$ and
-		$\ker\pi=\Q M$.
+		and let $\Z_{(p)}C$ denote the $\Z_{(p)}$-linear span
+		of $C$ in $\Q C$.
+		We shall show that
+		\begin{equation}\label{eq:localized-projection}
+			\pi(G)\subseteq\Z_{(p)}C
+			\qquad\text{and}\qquad
+			\bigcap_{n\geq1}p^n\Z_{(p)}C=\{0\}.
+		\end{equation}
 		
-		Write
-		\[
-		\Z_{(p)}
-		=
-		\left\{
-		\frac{a}{b}\in\Q:
-		a,b\in\Z,\ b\neq 0,\ p\nmid b
-		\right\}.
-		\]
-		The projection $\pi$ annihilates
-		$p^{-n}M$ for every $n\geq 1$.
-		For $N\in\mathcal M\setminus\{M\}$,
-		we have $\pi(N)\subseteq C$ and
-		$p_N\neq p$.
-		Hence
-		\[
-		\pi(p_N^{-n}N)
-		\subseteq\Z_{(p)}C.
-		\]
-		It follows from \eqref{eq:encoded-group}
-		that
-		\[
-		\pi(G)\subseteq\Z_{(p)}C.
-		\]
+		For the first assertion, we have
+		$\pi(B)=C\subseteq\Z_{(p)}C$ and
+		$\pi(p^{-n}M)=p^{-n}\pi(M)=\{0\}$
+		for every $n\geq1$.
+		For each $N\in\mathcal M\setminus\{M\}$,
+		since $\pi(N)\subseteq C$ and $p_N\neq p$,
+		we have $p_N^{-n}\in\Z_{(p)}$, and hence
+		$\pi(p_N^{-n}N)=p_N^{-n}\pi(N)\subseteq\Z_{(p)}C$.
+		It follows from \eqref{eq:encoded-group} that
+		$\pi(G)\subseteq\Z_{(p)}C$.
 		
-		Since $C$ is free abelian, we have
+		For the second assertion, suppose that there exists
+		a nonzero element
+		$z\in\bigcap_{n\geq1}p^n\Z_{(p)}C$.
+		Since $C$ is free abelian, choosing a basis of $C$
+		allows us to express $z$ uniquely as a finite linear
+		combination of basis elements with coefficients in
+		$\Z_{(p)}$.
+		Let $a/b$ be a nonzero coefficient, where
+		$a,b\in\Z$, $b\neq0$ and $p\nmid b$.
+		By the uniqueness of the basis representation,
+		$a/b\in p^n\Z_{(p)}$ for every $n\geq1$.
+		Thus, for each $n\geq1$, there exist integers $s,t$
+		with $t\neq0$ and $p\nmid t$ such that
+		$a/b=p^ns/t$, or equivalently, $at=p^nbs$.
+		Since $p\nmid t$, we obtain $p^n\mid a$.
+		As $n$ is arbitrary, this forces $a=0$,
+		a contradiction.
+		This proves the second assertion.
+		
+		Combining the two assertions in
+		\eqref{eq:localized-projection}, we obtain
 		\[
-		\bigcap_{n\geq 1}p^n\Z_{(p)}C
+		\pi(D_p(G))
+		\subseteq\bigcap_{n\geq1}p^n\pi(G)
+		\subseteq\bigcap_{n\geq1}p^n\Z_{(p)}C
 		=\{0\}.
 		\]
-		Indeed, upon choosing a basis of $C$,
-		a nonzero element of $\Z_{(p)}C$ has
-		a nonzero rational coordinate, and that
-		coordinate cannot be divisible in
-		$\Z_{(p)}$ by arbitrarily large powers
-		of $p$.
-		
-		If $g\in D_p(G)$, then
+		Consequently, $D_p(G)\subseteq\ker\pi=\Q M$.
+		Together with $M\subseteq D_p(G)$, this yields
 		\[
-		\pi(g)
-		\in\bigcap_{n\geq 1}p^n\pi(G)
-		\subseteq
-		\bigcap_{n\geq 1}p^n\Z_{(p)}C
-		=\{0\}.
+		M\subseteq D_p(G)\subseteq\Q M,
 		\]
-		Thus $g\in\ker\pi=\Q M$.
-		Together with $M\subseteq D_p(G)$,
-		this proves \eqref{eq:divisibility-recovery}.
+		and taking rational spans proves
+		\eqref{eq:divisibility-recovery}.
 		
-		Now suppose that $G$ is equipped with a
-		lattice order.
-		Since $B\subseteq G\subseteq\Q B$,
-		we have $\Q G=V$.
-		By Lemma~\ref{lem:rational-hull},
-		the lattice order extends to $V$.
-		
+		Finally, suppose that $G$ is equipped with a lattice
+		order. Since $B\subseteq G\subseteq\Q B$, we have
+		$\Q G=V$, and by Lemma~\ref{lem:rational-hull},
+		the lattice order on $G$ extends uniquely to $V$.
+		By \eqref{eq:divisibility-recovery} and
+		Lemma~\ref{lem:elementary}, it remains to show that
+		$\Q D_p(G)$ is closed under positive parts.
 		For every positive integer $n$,
 		Lemma~\ref{lem:elementary} gives
-		\[
-		(p^ng)^+=p^ng^+
-		\qquad(g\in G).
-		\]
-		Hence $p^nG$ is closed under positive parts.
-		So is their intersection $D_p(G)$.
-		
-		Every element of $\Q D_p(G)$ can be
-		written as $d/m$, where $d\in D_p(G)$
-		and $m$ is a positive integer.
-		By \eqref{eq:rational-positive},
+		$(p^ng)^+=p^ng^+$ for all $g\in G$.
+		Hence each $p^nG$ is closed under positive parts,
+		and so is their intersection $D_p(G)$.
+		Every element of $\Q D_p(G)$ can be written as
+		$d/m$, where $d\in D_p(G)$ and $m$ is a positive
+		integer. By \eqref{eq:rational-positive},
 		\[
 		\left(\frac{d}{m}\right)^+
-		=\frac{d^+}{m}
-		\in\Q D_p(G).
+		=\frac{d^+}{m}\in\Q D_p(G).
 		\]
-		Thus $\Q D_p(G)$ is closed under positive
-		parts, and the assertion follows from
-		\eqref{eq:divisibility-recovery}.
+		Thus $\Q D_p(G)$ is closed under positive parts,
+		as required.
 	\end{proof}
 	
 	We are now ready to prove the main theorem.
 	
 	\begin{proof}[Proof of Theorem~\ref{thm:main}]
-		We first establish the lower bound.
+		Assertion~(1) is classical; see
+		\cite[Section~1.3, comment on Problem~1.7, p.~8]{BGKM2009}.
+		We proceed to prove assertion~(2).
 		
-		Let $H$ be a torsion-free abelian group
-		with $|H|\leq\CC$.
-		The canonical embedding of $H$ into its
-		rational hull gives
-		\[
-		H\hookrightarrow\Q H,
-		\qquad
-		\dim_{\Q}\Q H\leq\CC.
-		\]
-		Moreover,
-		\[
-		\dim_{\Q}\R=\CC.
-		\]
-		Indeed, an infinite-dimensional vector
-		space over a countable field has cardinality
-		equal to the cardinality of any infinite
-		basis.
-		It follows that there exists an injective
-		rational linear map from $\Q H$ into $\R$,
-		whose restriction to $H$ is an injective
-		group homomorphism.
-		Pulling back the usual order of $\R$ gives
-		an Archimedean total order on $H$.
-		This proves the first assertion.
+		\medskip
+		\noindent\textbf{Step 1.}
+		We construct a torsion-free abelian group $G$
+		of cardinality $\kappa=\CC^+$.
 		
-		For the second assertion, put $\kappa=\CC^+$,
-		and let
+		Let
 		\[
 		F=\bigoplus_{\alpha<\kappa}\Z e_\alpha,
 		\qquad
-		X=\Q F.
+		\Q F=\bigoplus_{\alpha<\kappa}\Q e_\alpha.
 		\]
-		Let $(T_\eta)_{\eta\in 2^{\N}}$ be the
-		family of rational linear maps given by
+		Let $(T_\eta)_{\eta\in 2^{\N}}$ be the family of
+		$\Q$-linear maps from $\Q F$ to itself given by
 		Lemma~\ref{lem:operators}.
 		
-		For each $\eta\in 2^{\N}$, take an
-		independent copy $F_\eta$ of $F$ together
-		with an isomorphism
+		For each $\eta\in 2^{\N}$, take a copy $F_\eta$ of $F$,
+		and form the external direct sum
 		\[
-		j_\eta:F\longrightarrow F_\eta.
+		B=F\oplus\bigoplus_{\eta\in 2^{\N}}F_\eta.
 		\]
-		We use the same notation $j_\eta$ for
-		its rational linear extension.
-		Define the free abelian group
+		Since each summand is free abelian, so is $B$.
+		We identify $F$ and each $F_\eta$ with their canonical
+		images in $B$, so that they are independent direct
+		summands of $B$. Taking the rational hull of $B$ gives
 		\[
-		B
-		=
-		F\oplus\bigoplus_{\eta\in 2^{\N}}F_\eta
+		V=\Q B=\Q F\oplus
+		\bigoplus_{\eta\in 2^{\N}}\Q F_\eta.
 		\]
-		and its rational hull
-		\[
-		V=\Q B
-		=
-		X\oplus\bigoplus_{\eta\in 2^{\N}}\Q F_\eta.
-		\]
+		In particular, $\Q F\cap\Q F_\eta=\{0\}$ for every
+		$\eta\in 2^{\N}$, and
+		$\Q F_\eta\cap\Q F_\nu=\{0\}$ whenever $\eta\neq\nu$.
+		For each $\eta\in 2^{\N}$, fix a $\Q$-linear isomorphism
+		$j_\eta:\Q F\to\Q F_\eta$ such that
+		$j_\eta(F)=F_\eta$.
 		
-		Let $2^{<\N}$ denote the set of all finite
-		binary sequences.
-		For each $s\in 2^{<\N}$ and $q,r\in\Z$,
-		define $M_{s,q,r}$ to be the subgroup
-		of $B$ consisting of all elements of the form
+		Let $2^{<\N}$ denote the set of all finite binary
+		sequences. For $s\in 2^{<\N}$ and $\eta\in 2^{\N}$,
+		write $\eta\supseteq s$ if $s$ is an initial segment
+		of $\eta$.
+		For each $s\in 2^{<\N}$ and $q,r\in\Z$, define
 		\[
-		\sum_{\substack{\eta\in 2^{\N}\\\eta\supseteq s}}
-		\bigl(
-		j_\eta(t_\eta)+qT_\eta t_\eta+rt_\eta
-		\bigr),
+		M_{s,q,r}
+		=
+		\left\{
+		\sum_{\eta\supseteq s}
+		\bigl(j_\eta(t_\eta)+qT_\eta t_\eta+rt_\eta\bigr):
+		\begin{array}{l}
+			t_\eta\in F,\\
+			\text{only finitely many }t_\eta\text{ are nonzero}
+		\end{array}
+		\right\}.
+		\]
+		Since $j_\eta(F)=F_\eta$ and $T_\eta(F)\subseteq F$,
+		we have $M_{s,q,r}\subseteq B$.
+		Moreover, $M_{s,q,r}$ contains zero and is closed
+		under subtraction by the linearity of $j_\eta$
+		and $T_\eta$, since the difference of two families
+		with only finitely many nonzero terms again has
+		only finitely many nonzero terms.
+		Thus $M_{s,q,r}$ is a subgroup of $B$.
+		
+		We claim that $M_{s,q,r}$ is a direct summand of $B$,
+		with complement
+		\[
+		C_s=F\oplus
+		\bigoplus_{\eta\not\supseteq s}F_\eta.
+		\]
+		Indeed, let $z\in M_{s,q,r}\cap C_s$ and write
+		\[
+		z=\sum_{\eta\supseteq s}
+		\bigl(j_\eta(t_\eta)+qT_\eta t_\eta+rt_\eta\bigr),
 		\]
 		where $t_\eta\in F$ and only finitely many
 		$t_\eta$ are nonzero.
-		Here $\eta\supseteq s$ means that $s$ is
-		an initial segment of $\eta$.
+		Since $z\in C_s$, its component in $F_\eta$ is zero
+		for every $\eta\supseteq s$.
+		By the uniqueness of the direct sum decomposition
+		of $B$, we have $j_\eta(t_\eta)=0$ for every such
+		$\eta$. The injectivity of $j_\eta$ gives $t_\eta=0$,
+		and hence $z=0$.
+		This proves $M_{s,q,r}\cap C_s=\{0\}$.
 		
-		We claim that $M_{s,q,r}$ is a direct
-		summand of $B$, with complement
+		To see that $M_{s,q,r}+C_s=B$, let $b\in B$ and write
 		\[
-		C_s
-		=
-		F\oplus
-		\bigoplus_{\substack{\eta\in 2^{\N}\\
-				\eta\not\supseteq s}}
-		F_\eta.
+		b=f+\sum_{\eta\supseteq s}f_\eta
+		+\sum_{\eta\not\supseteq s}f_\eta,
 		\]
-		Indeed, the coordinates in the copies
-		$F_\eta$ indexed by extensions of $s$
-		uniquely determine the elements $t_\eta$
-		in the displayed representation of an
-		element of $M_{s,q,r}$.
-		Consequently,
+		where $f\in F$, $f_\eta\in F_\eta$, and only finitely
+		many $f_\eta$ are nonzero.
+		For each $\eta\supseteq s$, put
+		$t_\eta=j_\eta^{-1}(f_\eta)\in F$.
+		Since only finitely many $t_\eta$ are nonzero,
+		the element
 		\[
-		M_{s,q,r}\cap C_s=\{0\}.
+		m=\sum_{\eta\supseteq s}
+		\bigl(j_\eta(t_\eta)+qT_\eta t_\eta+rt_\eta\bigr)
 		\]
-		Conversely, subtracting the corresponding
-		element of $M_{s,q,r}$ from any element
-		of $B$ leaves an element of $C_s$.
-		Here we use the fact that
-		$T_\eta(F)\subseteq F$.
-		Thus
+		belongs to $M_{s,q,r}$.
+		Moreover, since $T_\eta(F)\subseteq F$, we have
 		\[
-		B=M_{s,q,r}\oplus C_s,
+		b-m=
+		\underbrace{f-\sum_{\eta\supseteq s}
+			(qT_\eta t_\eta+rt_\eta)}_{\in F}
+		+
+		\underbrace{\sum_{\eta\not\supseteq s}f_\eta}
+		_{\in\bigoplus_{\eta\not\supseteq s}F_\eta}
+		\in C_s.
 		\]
-		as claimed.
+		Thus $b=m+(b-m)\in M_{s,q,r}+C_s$.
+		Consequently, $B=M_{s,q,r}\oplus C_s$, as claimed.
 		
-		Consider the family of direct summands
+		Now consider the family of direct summands of $B$
+		given by
 		\[
-		\mathcal M
-		=
-		\{F\}\cup
+		\mathcal M=\{F\}\cup
 		\{M_{s,q,r}:s\in 2^{<\N},\ q,r\in\Z\}.
 		\]
 		Since both $2^{<\N}$ and $\Z$ are countable,
-		the family $\mathcal M$ is countable.
-		
-		Assign a distinct prime $p_M$ to each
-		$M\in\mathcal M$ and define
+		$\mathcal M$ is at most countable.
+		Assign a distinct prime $p_M$ to each $M\in\mathcal M$
+		and define, as in Lemma~\ref{lem:prime-divisibility},
 		\begin{equation}\label{eq:counterexample}
-			G
-			=
-			B+\sum_{M\in\mathcal M}
-			\sum_{n\geq 1}p_M^{-n}M
-			\subseteq V.
+			G=B+\sum_{M\in\mathcal M}
+			\sum_{n\geq1}p_M^{-n}M\subseteq V.
 		\end{equation}
-		This is the desired counterexample.
 		
-		First, $G$ is torsion-free because it is
-		a subgroup of the additive group of a
-		rational vector space.
-		Moreover, since
-		\[
-		F\subseteq G\subseteq V
-		\]
-		and
-		\[
-		|F|=|V|=\kappa,
-		\]
-		we have $|G|=\kappa=\CC^+$.
+		As an additive subgroup of the rational vector
+		space $V=\Q B$, the group $G$ is torsion-free abelian.
+		Moreover, since $F\subseteq G\subseteq V$, we have
+		$|F|\leq|G|\leq|V|$. Clearly, $|F|=\kappa$.
+		Since $|2^{\N}|=\CC$ and each of $\Q F$ and
+		$\Q F_\eta$ has dimension $\kappa$, we have
+		$\dim_{\Q}V=\kappa+\CC\cdot\kappa=\kappa$.
+		As $\Q$ is countable and $\kappa$ is infinite,
+		$|V|=\kappa$. Hence $|G|=\kappa=\CC^+$.
 		
-		Suppose, towards a contradiction, that
-		$G$ admits an Archimedean lattice order.
-		By Lemma~\ref{lem:rational-hull},
-		this order extends to an Archimedean
+		\medskip
+		\noindent\textbf{Step 2.}
+		Suppose, towards a contradiction, that $G$ admits
+		an Archimedean lattice order. We show that $\Q F$
+		is an Archimedean totally ordered group under the
+		restriction of the extended order on $V=\Q G$.
+		
+		Since $B\subseteq G\subseteq V=\Q B$, we have
+		$\Q G=V$. By Lemma~\ref{lem:rational-hull},
+		the lattice order on $G$ extends to an Archimedean
 		lattice order on $V=\Q G$.
-		By Lemma~\ref{lem:prime-divisibility},
-		both
-		\[
-		X=\Q F
-		\]
-		and every subspace $\Q M_{s,q,r}$
-		are $\ell$-subgroups of $V$.
+		Moreover, by Lemma~\ref{lem:prime-divisibility},
+		$\Q F$ and all the subspaces $\Q M_{s,q,r}$
+		with $s\in 2^{<\N}$ and $q,r\in\Z$
+		are $\ell$-subgroups of $V=\Q G$.
 		
-		For each $\eta\in 2^{\N}$ and $q,r\in\Z$,
-		we claim that
-		\begin{equation}\label{eq:graph-recovery}
-			\bigcap_{k\geq 1}
-			\Q M_{\eta|_k,q,r}
-			=
-			\{j_\eta(t)+qT_\eta t+rt:t\in X\},
-		\end{equation}
-		where $\eta|_k$ denotes the initial segment
-		of $\eta$ of length $k$.
-		
-		To see this, let $z$ belong to the
-		intersection on the left-hand side.
-		For every $\nu\in 2^{\N}\setminus\{\eta\}$,
-		there exists a positive integer $k$
-		such that
-		\[
-		\nu\not\supseteq\eta|_k.
-		\]
-		Since $z\in\Q M_{\eta|_k,q,r}$, its
-		coordinate in $\Q F_\nu$ must vanish.
-		Therefore, all coordinates of $z$ outside
-		$X\oplus\Q F_\eta$ vanish.
-		
-		The remaining coordinate in $\Q F_\eta$
-		uniquely determines an element $t\in X$,
-		and membership in $\Q M_{\eta|_k,q,r}$
-		forces the $X$-coordinate of $z$ to be
-		$qT_\eta t+rt$.
-		Thus
-		\[
-		z=j_\eta(t)+qT_\eta t+rt.
-		\]
-		The converse inclusion is immediate from
-		the definitions, proving
-		\eqref{eq:graph-recovery}.
-		
-		Since an intersection of $\ell$-subgroups
-		is again an $\ell$-subgroup, it follows
-		that, for every $\eta\in 2^{\N}$ and
-		$q,r\in\Z$, the subspace
+		To apply Lemma~\ref{lem:graph-rigidity}, we first show
+		that for every $\eta\in 2^{\N}$ and $q,r\in\Z$,
+		the subspace
 		\[
 		L_{\eta,q,r}
-		=
-		\{j_\eta(t)+qT_\eta t+rt:t\in X\}
+		=\{j_\eta(t)+qT_\eta t+rt:t\in\Q F\}
 		\]
-		is closed under positive parts in $V$.
+		is an $\ell$-subgroup of $V=\Q G$.
+		To this end, we claim that
+		\begin{equation}\label{eq:graph-recovery}
+			L_{\eta,q,r}
+			=\bigcap_{k\geq1}\Q M_{\eta|_k,q,r},
+		\end{equation}
+		where $\eta|_k$ denotes the initial segment of
+		$\eta$ of length $k$.
 		
-		We may therefore apply
-		Lemma~\ref{lem:graph-rigidity} to each
-		linear map $T_\eta$, obtaining
+		First note that, by taking rational spans in the
+		definition of $M_{s,q,r}$, we obtain
+		\[
+		\Q M_{s,q,r}
+		=
+		\left\{
+		\sum_{\nu\supseteq s}
+		\bigl(j_\nu(t_\nu)+qT_\nu t_\nu+rt_\nu\bigr):
+		\begin{array}{l}
+			t_\nu\in\Q F,\\
+			\text{only finitely many }t_\nu\text{ are nonzero}
+		\end{array}
+		\right\}.
+		\]
+		Indeed, every rational linear combination of
+		elements of $M_{s,q,r}$ has this form by linearity.
+		Conversely, multiplying an element of the displayed
+		set by a common positive integer denominator of
+		the finitely many nonzero $t_\nu$ gives an element
+		of $M_{s,q,r}$.
+		
+		Now let $z\in\bigcap_{k\geq1}\Q M_{\eta|_k,q,r}$.
+		In particular, since $z\in\Q M_{\eta|_1,q,r}$,
+		we may write
+		\[
+		z=\sum_{\nu\supseteq\eta|_1}
+		\bigl(j_\nu(t_\nu)+qT_\nu t_\nu+rt_\nu\bigr),
+		\]
+		where $t_\nu\in\Q F$ and only finitely many
+		$t_\nu$ are nonzero.
+		For each $\nu\supseteq\eta|_1$ with $\nu\neq\eta$,
+		there exists a positive integer $k$ such that
+		$\nu\not\supseteq\eta|_k$.
+		Since $z\in\Q M_{\eta|_k,q,r}$, its component in
+		$\Q F_\nu$ must be zero.
+		By the uniqueness of the direct sum decomposition
+		of $V=\Q B$, we have $j_\nu(t_\nu)=0$, and the
+		injectivity of $j_\nu$ gives $t_\nu=0$.
+		Thus all terms corresponding to $\nu\neq\eta$
+		vanish, and we obtain
+		\[
+		z=j_\eta(t_\eta)+qT_\eta t_\eta+rt_\eta
+		\in L_{\eta,q,r}.
+		\]
+		The converse inclusion follows directly from the
+		definitions, since $\eta\supseteq\eta|_k$ for every
+		$k\geq1$. This proves \eqref{eq:graph-recovery}.
+		
+		Since each $\Q M_{\eta|_k,q,r}$ is an
+		$\ell$-subgroup of $V=\Q G$ and arbitrary
+		intersections of $\ell$-subgroups are again
+		$\ell$-subgroups, it follows that every
+		$L_{\eta,q,r}$ is an $\ell$-subgroup of $V=\Q G$,
+		and hence is closed under positive parts.
+		Moreover, $\Q F\cap\Q F_\eta=\{0\}$ for every
+		$\eta\in 2^{\N}$.
+		Therefore, Lemma~\ref{lem:graph-rigidity} applied
+		to $j_\eta$ and $T_\eta$ gives
 		\begin{equation}\label{eq:disjointness-obstruction}
 			x\perp T_\eta x
-			\quad\Longrightarrow\quad
-			T_\eta x=0
+			\quad\Longrightarrow\quad T_\eta x=0
 		\end{equation}
-		for every $x\in X$ and every
-		$\eta\in 2^{\N}$.
+		for every $x\in\Q F$ and every $\eta\in 2^{\N}$.
 		
-		We claim that $X$ contains no pair of
-		disjoint nonzero elements.
-		Suppose otherwise, and choose nonzero
-		$x,y\in X$ with $x\perp y$.
-		Interchanging $x$ and $y$ if necessary,
-		we may assume that $\ell(x)\geq\ell(y)$.
-		By Lemma~\ref{lem:operators}, there
-		exists $\eta\in 2^{\N}$ such that
-		\[
-		T_\eta x\in\Q y\setminus\{0\}.
-		\]
-		Since disjointness is preserved under
-		rational rescaling, it follows that
-		$x\perp T_\eta x$.
-		By \eqref{eq:disjointness-obstruction},
-		we obtain $T_\eta x=0$, a contradiction.
+		We now show that $\Q F$ contains no pair of disjoint
+		nonzero elements.
+		Suppose otherwise, and take nonzero $x,y\in\Q F$
+		with $x\perp y$. Interchanging $x$ and $y$ if
+		necessary, we may assume that $\ell(x)\geq\ell(y)$.
+		By Lemma~\ref{lem:operators}, there exists
+		$\eta\in 2^{\N}$ such that
+		$T_\eta x\in\Q y\setminus\{0\}$.
+		Since disjointness is preserved under rational
+		rescaling by Lemma~\ref{lem:rational-hull},
+		we have $x\perp T_\eta x$.
+		It follows from \eqref{eq:disjointness-obstruction}
+		that $T_\eta x=0$, a contradiction.
 		
-		It follows that $X$ is totally ordered.
-		Indeed, $X$ is an $\ell$-subgroup of $V$,
-		so for every $x\in X$, both $x^+$ and
-		$x^-$ belong to $X$.
-		Since $x^+\perp x^-$ and $X$ contains
-		no pair of disjoint nonzero elements,
-		at least one of $x^+$ and $x^-$ must
-		be zero.
-		Thus either $x\geq 0$ or $x\leq 0$.
+		Since $\Q F$ is an $\ell$-subgroup of $V=\Q G$,
+		for every $x\in\Q F$, we have $x^+,x^-\in\Q F$
+		and $x^+\perp x^-$. Hence either $x^+=0$ or
+		$x^-=0$, so that $x\leq0$ or $x\geq0$.
+		Thus $\Q F$ is totally ordered.
 		
-		Consequently, $X$, with the restriction
-		of the Archimedean lattice order on $V$,
-		is an Archimedean totally ordered group.
+		Consequently, $\Q F$, with the restriction of the
+		Archimedean lattice order on $V=\Q G$, is an
+		Archimedean totally ordered group.
 		By H\"older's theorem~\cite{Holder1901},
-		$X$ is order-isomorphic to a subgroup of
-		$(\R,+)$.
-		In particular,
-		\[
-		|X|\leq\CC.
-		\]
-		This contradicts
-		\[
-		|X|=\kappa=\CC^+.
-		\]
+		it is order-isomorphic to a subgroup of $(\R,+)$,
+		and hence $|\Q F|\leq\CC$.
+		This contradicts the fact that $|\Q F|=\kappa=\CC^+$.
 		
-		Therefore, the group $G$ defined by
-		\eqref{eq:counterexample} admits no
-		Archimedean lattice order.
-		Together with the first assertion, this
-		completes the proof.
+		Therefore, the torsion-free abelian group $G$
+		defined by \eqref{eq:counterexample} has cardinality
+		$\CC^+$ and admits no Archimedean lattice order.
+		This completes the proof.
 	\end{proof}
+	
+	\begin{remark}
+		The construction in the proof of
+		Theorem~\ref{thm:main} can be extended to obtain
+		counterexamples of any cardinality $\lambda>\CC$.
+		Indeed, let $G$, $B$ and $\mathcal M$ be as in that
+		proof, and let $H$ be a free abelian group of
+		rank $\lambda$. Put $B'=B\oplus H$.
+		Since every $M\in\mathcal M$ is a direct summand
+		of $B$, it is also a direct summand of $B'$.
+		Using the same primes $p_M$, we obtain
+		\[
+		G'=B'+\sum_{M\in\mathcal M}
+		\sum_{n\geq1}p_M^{-n}M=G\oplus H.
+		\]
+		Clearly, $G'$ is a torsion-free abelian group
+		of cardinality $\lambda$.
+		Moreover, Lemma~\ref{lem:prime-divisibility}
+		still applies to $B'$ and $\mathcal M$.
+		Thus the argument in Step~2 of the proof of
+		Theorem~\ref{thm:main} applies without change,
+		showing that $G'$ admits no Archimedean lattice order.
+	\end{remark}
 	
 	%==================================================
 	\section{Conclusion}
@@ -1202,12 +1156,11 @@ urlcolor=blue]{hyperref}
 	can occur.
 	
 	The construction also illustrates how the
-	divisibility structure of an abstract
-	abelian group can impose restrictions on
-	its possible lattice orders.
-	In particular, prime divisibility provides
-	a means of encoding prescribed rational
-	subspaces as sublattices of the rational hull.
+	divisibility structure of an abstract abelian group
+	can impose restrictions on its possible lattice orders.
+	In particular, divisibility by distinct primes
+	provides a means of encoding prescribed rational
+	subspaces as $\ell$-subgroups of the rational hull.
 	This suggests a further structural problem:
 	to characterize those torsion-free abelian
 	groups that admit an Archimedean lattice order.
@@ -1226,11 +1179,9 @@ urlcolor=blue]{hyperref}
 	in the preparation of the manuscript.
 	Responsibility for the mathematical claims
 	and their verification rests with the
-	human author.
+	human authors.
 	
-	%==================================================
 	\begin{thebibliography}{99}
-		%==================================================
 		
 		\bibitem{AndersonFeil1988}
 		M.~Anderson and T.~Feil,
@@ -1241,12 +1192,37 @@ urlcolor=blue]{hyperref}
 		Dordrecht, 1988.
 		\doi{10.1007/978-94-009-2871-8}.
 		
+		\bibitem{Birkhoff1948}
+		G.~Birkhoff,
+		\emph{Lattice Theory},
+		revised ed.,
+		American Mathematical Society Colloquium Publications,
+		vol.~25,
+		American Mathematical Society, New York, 1948.
+		
 		\bibitem{BGKM2009}
 		V.~V.~Bludov, A.~M.~W.~Glass,
 		V.~M.~Kopytov, and N.~Ya.~Medvedev,
 		Unsolved problems in ordered and orderable groups,
 		arXiv:0906.2621 (2009).
 		\doi{10.48550/arXiv.0906.2621}.
+		
+		\bibitem{Conrad1973}
+		P.~Conrad,
+		The hulls of representable $\ell$-groups and $f$-rings,
+		Journal of the Australian Mathematical Society
+		\textbf{16} (1973), 385--415.
+		\doi{10.1017/S1446788700015391}.
+		
+		\bibitem{Holder1901}
+		O.~H\"older,
+		Die Axiome der Quantit\"at und die Lehre
+		vom Mass,
+		Berichte \"uber die Verhandlungen der
+		K\"oniglich S\"achsischen Gesellschaft
+		der Wissenschaften zu Leipzig,
+		Mathematisch-Physische Klasse
+		\textbf{53} (1901), 1--64.
 		
 		\bibitem{BlackSwamp}
 		W.~C.~Holland (ed.),
@@ -1258,16 +1234,6 @@ urlcolor=blue]{hyperref}
 		\cite[Problem~1.7]{BGKM2009}.
 		Digitized version available at
 		\url{https://math.nmsu.edu/blast-2021/}.
-		
-		\bibitem{Holder1901}
-		O.~H\"older,
-		Die Axiome der Quantit\"at und die Lehre
-		vom Mass,
-		Berichte \"uber die Verhandlungen der
-		K\"oniglich S\"achsischen Gesellschaft
-		der Wissenschaften zu Leipzig,
-		Mathematisch-Physische Klasse
-		\textbf{53} (1901), 1--64.
 		
 		\bibitem{Kourovka2026}
 		E.~I.~Khukhro and V.~D.~Mazurov (eds.),

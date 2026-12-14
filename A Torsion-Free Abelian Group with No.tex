@@ -49,22 +49,15 @@ urlcolor=blue]{hyperref}
 	\maketitle
 	
 	\begin{abstract}
-		A longstanding problem attributed to E.~C.~Weinberg
-		and P.~F.~Conrad asks whether every torsion-free
-		abelian group admits an Archimedean lattice order.
-		We give a negative answer by constructing a
-		torsion-free abelian group of cardinality
-		$\mathfrak{c}^{+}$ that admits no such order,
-		where $\mathfrak{c}=2^{\aleph_0}$.
-		Since every torsion-free abelian group of cardinality
-		at most $\mathfrak{c}$ admits an Archimedean total
-		order, our result also determines the least possible
-		cardinality of a counterexample.
-		The construction uses prime divisibility to force
-		certain rational subspaces to be closed under
-		lattice operations, thereby imposing a total order
-		on a subspace of cardinality strictly greater than
-		the continuum.
+		In 1942, Birkhoff asked whether every torsion-free
+		abelian group admits an Archimedean lattice order,
+		a problem subsequently raised by Weinberg and Conrad.
+		We give a negative answer and show that the least
+		cardinality of a counterexample is $(2^{\aleph_0})^+$,
+		thereby establishing the optimality of Birkhoff's
+		original cardinality bound.
+		Moreover, counterexamples exist at every cardinality
+		strictly greater than the continuum.
 	\end{abstract}
 	
 	\noindent
@@ -81,98 +74,218 @@ urlcolor=blue]{hyperref}
 	\textbf{2020 Mathematics Subject Classification:}
 	06F20, 20K20, 20F60.
 	
-	%==================================================
+	
 	\section{Introduction}
-	%==================================================
 	
-	The problem of equipping an abstract group with
-	a compatible order is a classical subject in
-	the theory of ordered algebraic structures.
-	For abelian groups, a fundamental result of
-	Levi~\cite{Levi1942} asserts that an abelian group
-	admits a translation-invariant total order if and
-	only if it is torsion-free.
-	Since every totally ordered group is a lattice-ordered
-	group and every lattice-ordered group is torsion-free,
-	an abelian group admits a lattice order if and only if
-	it is torsion-free.
+	In 1913, Levi~\cite{Levi1913} proved that a countable abelian group is torsion-free if and only if it admits a compatible total order. 
+	In 1942, he established the general result, now known as the classical Levi's theorem~\cite{Levi1942} (see also~\cite{YangLevi} for a new proof).
+	Equivalently, an abelian group is torsion-free if and only if it admits a lattice order~\cite[Corollary to Theorem~24, p.~313]{Birkhoff1942}.
 	
-	The situation becomes considerably more delicate
-	when the order is required to be Archimedean.
-	By H\"older's classical theorem~\cite{Holder1901},
-	every Archimedean totally ordered group is
-	order-isomorphic to an ordered subgroup of
-	the additive group of real numbers.
-	Consequently, an abelian group admits an
-	Archimedean total order if and only if it embeds,
-	as an abstract group, into $(\R,+)$.
-	For torsion-free abelian groups, this is equivalent
-	to having cardinality at most
-	$\CC=2^{\aleph_0}$.
-	
-	Unlike Archimedean total orders, Archimedean
-	lattice orders do not impose such a cardinality
-	restriction.
-	Indeed, direct sums and direct products of
-	Archimedean lattice-ordered abelian groups,
-	equipped with the coordinatewise order, remain
-	Archimedean.
-	In particular, free abelian groups and
-	torsion-free divisible abelian groups of arbitrary
-	cardinality admit Archimedean lattice orders.
-	
-	These observations naturally lead to the following
-	question.
+	Nearly three decades later, in his foundational
+	paper on lattice-ordered groups ($\ell$-groups for
+	short), Birkhoff~\cite[p.~330]{Birkhoff1942} observed
+	that every torsion-free abelian group of cardinality
+	at most the continuum $\CC=2^{\aleph_0}$ can be
+	embedded in the additive group of real numbers,
+	and hence admits an Archimedean total order.
+	By H\"older's theorem~\cite{Holder1901}, this
+	cardinality bound is also necessary for the
+	existence of an Archimedean total order.
+	There is, however, no such cardinality restriction
+	on Archimedean $\ell$-groups: for instance, free
+	abelian groups of arbitrarily large rank admit
+	Archimedean lattice orders.
+	In the same paper, Birkhoff formulated the following
+	Archimedean version of Levi's theorem
+	\cite[Problem~9, p.~330]{Birkhoff1942}.
 	
 	\begin{problem}\label{prob:main}
 		Does every torsion-free abelian group admit an
 		Archimedean lattice order?
 	\end{problem}
 	
-	The question has a long history in the theory
-	of lattice-ordered groups.
-	As documented by Bludov, Glass, Kopytov and
-	Medvedev~\cite[Problem~1.7]{BGKM2009},
-	it was posed by E.~C.~Weinberg as Problem~2
-	in the \emph{Black Swamp Problem Book},
-	a collection of problems maintained by
-	W.~Charles Holland~\cite{BlackSwamp}.
+	The problem was subsequently raised by Weinberg
+	\cite[5.2, p.~198]{Weinberg1963} and appeared as
+	Problem~2 in the \emph{Black Swamp Problem Book}
+	\cite{BlackSwamp}.
+	In the proceedings of the 1988 conference on
+	ordered algebraic structures, it was described
+	as one of ``the oldest and toughest open problems
+	about ordered groups''
+	\cite[Problem~2, p.~264]{Martinez1989}.
+	The commentator recalled having given erroneous
+	proofs of an affirmative answer on at least
+	two occasions.
+	Following discussions with L\'aszl\'o Fuchs
+	and Manfred Dugas, he became convinced that
+	the answer was negative and that finding a
+	counterexample would require
+	``fancy set-theoretic fireworks''.
+	Their remarkable insight into the likely
+	negative answer is borne out by the
+	construction in the present paper.
 	
-	The same question, attributed to P.~F.~Conrad,
-	was recorded by V.~M.~Kopytov and
-	N.~Ya.~Medvedev as Problem~16.47 in the
-	sixteenth issue (2006) of the
-	\emph{Kourovka Notebook}.
-	It was subsequently included in the 2009
+	The problem was later recorded by Kopytov and
+	Medvedev, with attribution to P.~F.~Conrad, in
+	the 2006 edition of the \emph{Kourovka Notebook}
+	\cite[Problem~16.47, p.~106]{Kourovka2026}.
+	It was also included as Problem~1.7 in the
 	survey of open problems in ordered and orderable
-	groups~\cite{BGKM2009}, which also records the
-	affirmative answer for groups of cardinality
-	at most the continuum.
-	The problem remains listed as unsolved in the
-	twenty-first edition of the
-	\emph{Kourovka Notebook}, as revised on
-	30 November 2026~\cite[Problem~16.47,
-	p.~106]{Kourovka2026}.
-	
-	The difficulty of Problem~\ref{prob:main}
-	is not merely to embed a torsion-free abelian
-	group into an Archimedean lattice-ordered group.
-	Such an embedding always exists: a torsion-free
-	abelian group embeds into its rational hull,
-	which, upon choosing a basis, admits an
-	Archimedean coordinatewise lattice order.
-	The difficulty is that the original group
-	need not be closed under the lattice operations
-	of the ambient group.
-	The question asks whether an Archimedean lattice
-	order can be defined on the given group itself,
-	without enlarging its underlying algebraic
-	structure.
+	groups by Bludov, Glass, Kopytov and Medvedev
+	\cite{BGKM2009}.
 	
 	In this paper, we give a negative answer to
-	Problem~\ref{prob:main}.
-	More precisely, we establish the following
-	sharp cardinality result.
+	Problem~\ref{prob:main}, more than eight decades
+	after its formulation.
+	Moreover, we show that the cardinality bound
+	observed by Birkhoff immediately before posing
+	the problem is optimal: the least cardinality
+	of a torsion-free abelian group admitting no
+	Archimedean lattice order is precisely $\CC^+$,
+	the successor cardinal of the continuum.
+	
+	In his investigation of free abelian $\ell$-groups,
+	Weinberg proved that the free abelian $\ell$-group
+	over a torsion-free abelian group $G$, equipped with
+	the trivial order, is Archimedean
+	\cite[Corollary~3.4]{Weinberg1963}.
+	Consequently, every torsion-free abelian group can
+	be embedded, as a group, in an Archimedean $\ell$-group.
+	Weinberg's attempt to distinguish homomorphisms
+	by means of Archimedean lattice orders on $G$
+	itself led him back to Birkhoff's problem
+	\cite[5.2, p.~198]{Weinberg1963}.
+	
+	For divisible torsion-free abelian groups, the
+	answer to Problem~\ref{prob:main} is affirmative
+	by virtue of their rational vector space structure.
+	In fact, Weinberg obtained a stronger result in
+	this case: the family of Archimedean lattice orders
+	on a divisible torsion-free abelian group
+	distinguishes homomorphisms in the sense
+	of~\cite[Corollary~3.3]{Weinberg1963}.
+	The abundance of Archimedean lattice orders on
+	certain divisible groups can also be observed
+	in the presence of additional algebraic operations.
+	In answer to a question of Birkhoff and
+	Pierce~\cite[p.~68]{BirkhoffPierce1956},
+	Wilson~\cite[Theorem~1 and Corollary~1.2]{Wilson1976}
+	constructed $2^{\CC}$ distinct non-total lattice
+	orders on the real field.
+	Yang~\cite[Corollary~2.7 and Theorem~2.10]{YangNonlinear2004}
+	subsequently showed that these orders are
+	Archimedean, thereby establishing that the
+	real field admits exactly $2^{\CC}$ distinct
+	non-total Archimedean lattice orders.
+	
+	The essential difficulty in extending the
+	affirmative result from divisible groups to
+	arbitrary torsion-free abelian groups was pointed
+	out by Martinez~\cite[p.~436]{Martinez1971}:
+	an Archimedean lattice order on the divisible hull
+	of a group need not even induce a lattice order
+	on the group itself.
+	In his study of approximation by Archimedean
+	lattice cones, Martinez raised the more general
+	problem of determining which groups admit
+	Archimedean lattice orders.
+	This classification problem was subsequently
+	listed by Fuchs in his monograph
+	\emph{Abelian Groups}
+	\cite[Problem~13.6, p.~528]{Fuchs2015}.
+	
+	The role of divisibility in realizing lattice
+	operations on a prescribed underlying group
+	also emerged in the work of Holland and
+	Sz\'ekely~\cite{HollandSzekely1992}.
+	They investigated the existence of lattice
+	orders under which a given finite set of
+	elements has a prescribed infimum.
+	They obtained a complete characterization
+	in the divisible case and illustrated the
+	additional difficulties arising in the
+	non-divisible case through a detailed
+	analysis of $\Z^2$.
+	
+	These difficulties suggest considering weaker order structures in which not all lattice operations are required to exist. In connection with the study of Archimedean sublattices and the relationship between Archimedean properties and totality~\cite{YangEmbedding2003}, Yang~\cite[Theorem~3.1 and Corollary~3.7]{YangDirected2003} proved that torsion-free abelian groups are precisely the groups that admit a strongly first Archimedean isolated directed order, where isolation means that $ng\geq 0$ implies $g\geq 0$ for every $g\in G$ and every positive integer $n$. Here the strongly first Archimedean condition requires that for any strictly positive elements $x$ and $y$, there exists a positive integer $n$ such that $nx\geq y$. This condition is different from the Archimedean condition used by Birkhoff in formulating Problem~\ref{prob:main}, which we adopt throughout this paper~\cite[p.~313]{Birkhoff1942}:
+	\[
+	nx\leq y\text{ for all }n\geq 1
+	\quad\Longrightarrow\quad x\leq 0
+	\]
+	for arbitrary elements $x$ and $y$. The existence of an Archimedean directed partial order in the weaker sense on every torsion-free abelian group was later reproved by Schlemmer~\cite[Theorem~34]{Schlemmer2014}.
+	
+	
+	A weaker form of the existence of lattice operations
+	is provided by the theory of almost $\ell$-groups,
+	which arose in connection with almost GCD domains
+	\cite{DumitrescuEtAl2001}.
+	An almost $\ell$-group is a directed partially
+	ordered abelian group in which, for any two
+	elements $x$ and $y$, there exists a positive
+	integer $n$ such that $nx\vee ny$ exists.
+	Yang~\cite[Example~7.3.1]{YangThesis}
+	\cite[Example~2.4]{YangAlmost} constructed an
+	isolated Archimedean almost $\ell$-group which
+	is not lattice-ordered.
+	Moreover, he proved that an almost $\ell$-group
+	$G$ is lattice-ordered if and only if it is
+	isolated and satisfies the following divisibility
+	condition: whenever $0\vee ng$ exists for
+	$g\in G$ and a positive integer $n$, one has
+	\[
+	0\vee ng\in nG
+	\]
+	\cite[Proposition~3.5]{YangAlmost}.
+	In particular, every isolated divisible almost
+	$\ell$-group is an $\ell$-group
+	\cite[Corollary~3.6]{YangAlmost}.
+	
+	The idea of using totality to obtain a negative
+	answer to Problem~\ref{prob:main} goes back to
+	Weinberg~\cite[5.2]{Weinberg1963}.
+	He observed that if every nonzero pure subgroup
+	of a torsion-free abelian group $G$ is
+	indecomposable, then every lattice order on
+	$G$ is total.
+	Indeed, two disjoint nonzero positive elements
+	would generate a subgroup whose purification
+	splits as the direct sum of the purifications
+	of the two cyclic subgroups.
+	The existence of such a group of cardinality
+	greater than the continuum would therefore
+	give a negative answer to Birkhoff's problem
+	by H\"older's theorem.
+	
+	In 1965, Armstrong~\cite{Armstrong1965}
+	gave a negative answer to Weinberg's question
+	for a class of torsion-free abelian groups
+	strictly containing the class of homogeneous
+	groups.
+	In 1967, Griffith~\cite{Griffith1967}
+	settled the question in full generality.
+	He subsequently established a more general
+	result: every torsion-free abelian group $G$
+	contains a completely decomposable pure
+	subgroup $C$ such that
+	\[
+	|G|\leq |C|^{\aleph_0}
+	\]
+	\cite[Theorem~3.2]{Griffith1968}.
+	These results rule out the particular
+	approach based on pure indecomposability
+	suggested by Weinberg.
+	
+	Nevertheless, Weinberg's insightful idea of
+	combining totality with H\"older's theorem
+	provides the starting point for our approach.
+	The key observation is that it suffices to
+	consider Archimedean lattice orders rather
+	than arbitrary lattice orders, and to force
+	totality on a sufficiently large prescribed
+	$\ell$-subgroup of the rational hull rather
+	than on the entire group.
+	By developing Weinberg's original idea in this
+	direction, we obtain the following result.
 	
 	\begin{theorem}\label{thm:main}
 		Let $\CC=2^{\aleph_0}$ and let $\CC^+$
@@ -193,22 +306,37 @@ urlcolor=blue]{hyperref}
 		Archimedean lattice order is $\CC^+$.
 	\end{theorem}
 	
-	The first assertion is classical and is included
-	to establish the sharpness of the cardinality
-	bound.
-	The main contribution of the paper is the
-	second assertion.
+	Furthermore, our construction yields counterexamples
+	of every cardinality $\lambda>\CC$
+	(Corollary~\ref{cor:all-cardinalities}).
+	Since free abelian groups of such cardinalities
+	admit Archimedean lattice orders, cardinality
+	alone no longer determines the existence of
+	an Archimedean lattice order beyond the continuum.
 	
-	The proof proceeds by encoding a family of rational
-	linear maps into the divisibility structure of a
-	torsion-free abelian group.
-	Using divisibility by distinct primes, we ensure
-	that, under any hypothetical Archimedean lattice
-	order, certain prescribed rational subspaces
-	must be $\ell$-subgroups of the rational hull.
-	These constraints then force a rational subspace
-	of cardinality $\CC^+$ to be totally ordered,
-	contradicting H\"older's theorem.
+	The first assertion of Theorem~\ref{thm:main}
+	was already observed by Birkhoff~\cite[p.~330]{Birkhoff1942}.
+	To prove the second, we start with a free abelian
+	group $F$ of rank $\CC^+$ and construct a torsion-free
+	abelian group $G$ of cardinality $\CC^+$ containing $F$.
+	The divisibility properties of $G$ ensure that
+	any lattice order on $G$, when extended to its
+	rational hull, makes certain prescribed linear
+	subspaces, including $\Q F$, into $\ell$-subgroups
+	(Lemmas~\ref{lem:rational-hull}
+	and~\ref{lem:prime-divisibility}).
+	
+	Inspired by the classical relationship between
+	disjointness and totality in $\ell$-groups
+	\cite{Birkhoff1942,YangZafrullah2011},
+	we exploit the above restrictions on the lattice
+	structure, together with the Archimedean property,
+	to rule out the existence of two disjoint nonzero
+	elements in $\Q F$
+	(Lemmas~\ref{lem:graph-rigidity} and~\ref{lem:operators}).
+	Consequently, $\Q F$ must be an Archimedean
+	totally ordered group, contradicting H\"older's
+	theorem since $|\Q F|=\CC^+>\CC$.
 	
 	Throughout this paper, all groups are assumed
 	to be abelian and are written additively.
@@ -247,7 +375,8 @@ urlcolor=blue]{hyperref}
 	$|a|\wedge |b|=0$.
 	
 	For a torsion-free abelian group $G$, we denote
-	its rational hull $\Q\otimes_{\Z}G$ by $\Q G$
+	its rational hull (or divisible hull)
+	$\Q\otimes_{\Z}G$ by $\Q G$
 	and identify $G$ with its canonical image.
 	
 		We first collect some standard facts about
@@ -541,18 +670,18 @@ urlcolor=blue]{hyperref}
 		where $e_\alpha$ denotes the vector whose
 		$\alpha$-th coordinate is $1$ and whose other
 		coordinates are $0$.
-		For each nonzero $x=(x_\alpha)_{\alpha<\kappa}\in X$,
+		For each nonzero $x=(x_\alpha)_{\alpha<\kappa} \in\Q F$,
 		put $\ell(x)=\max\supp(x)$, where
 		$\supp(x)=\{\alpha<\kappa:x_\alpha\neq0\}$.
 		
 		Then there exists a family of $\Q$-linear maps
-		$(T_\eta)_{\eta\in 2^{\N}}$ from $X$ to $X$,
+		$(T_\eta)_{\eta\in 2^{\N}}$ from $\Q F$ to $\Q F$,
 		where $2^{\N}=\{0,1\}^{\N}$, such that:
 		\begin{enumerate}[label=(\arabic*)]
 			\item $T_\eta(F)\subseteq F$ for every
 			$\eta\in 2^{\N}$.
 			
-			\item Whenever $x,y\in X\setminus\{0\}$ satisfy
+			\item Whenever $x,y \in\Q F\setminus\{0\}$ satisfy
 			$\ell(x)\geq\ell(y)$, there exists
 			$\eta\in 2^{\N}$ such that
 			$T_\eta x\in\Q y\setminus\{0\}$.
@@ -676,10 +805,21 @@ urlcolor=blue]{hyperref}
 		$m>0$ and $y\neq0$. This proves condition~(2).
 	\end{proof}
 	
-	The next lemma explains how prime divisibility
-	can be used to encode prescribed rational
-	subspaces into the algebraic structure of
-	a torsion-free abelian group.
+	Inspired by the ingenious use of divisibility
+	properties in the constructions of Fuchs
+	\cite[Chapter~12, Example~4.4]{Fuchs2015}
+	and Dugas~\cite[proofs of Theorems~4.5
+	and~4.6]{Dugas2004},
+	we use divisibility at distinct primes to
+	encode prescribed rational subspaces into
+	the algebraic structure of a torsion-free
+	abelian group.
+	In fact, Fuchs's example is a finite-rank
+	special case of the group construction
+	in the following lemma.
+	The lemma shows how this technique can be
+	used to constrain the possible lattice orders
+	of the resulting group.
 	
 	\begin{lemma}\label{lem:prime-divisibility}
 		Let $B$ be a free abelian group,
@@ -829,9 +969,7 @@ urlcolor=blue]{hyperref}
 	We are now ready to prove the main theorem.
 	
 	\begin{proof}[Proof of Theorem~\ref{thm:main}]
-		Assertion~(1) is classical; see
-		\cite[Section~1.3, comment on Problem~1.7, p.~8]{BGKM2009}.
-		We proceed to prove assertion~(2).
+		Assertion~(1) was already observed by Birkhoff~\cite[p.~330]{Birkhoff1942}. We proceed to prove assertion~(2).
 		
 		\medskip
 		\noindent\textbf{Step 1.}
@@ -1100,129 +1238,174 @@ urlcolor=blue]{hyperref}
 	\end{proof}
 	
 	\begin{remark}
-		The construction in the proof of
-		Theorem~\ref{thm:main} can be extended to obtain
-		counterexamples of any cardinality $\lambda>\CC$.
-		Indeed, let $G$, $B$ and $\mathcal M$ be as in that
-		proof, and let $H$ be a free abelian group of
+		Griffith~\cite[Theorem~3.2]{Griffith1968} proved that every torsion-free abelian group $G$ contains a completely decomposable pure subgroup $C$ such that $|G|\leq |C|^{\aleph_0}$. Since $\CC^{\aleph_0}=\CC$, we necessarily have $|C|=|G|$ whenever $|G|=\CC^+$. Every completely decomposable torsion-free abelian group, being a direct sum of rank-one groups, admits an Archimedean lattice order under the coordinatewise ordering. Thus every counterexample of cardinality $\CC^+$ contains a completely decomposable pure subgroup of the same cardinality that admits an Archimedean lattice order.
+	\end{remark}
+	
+	\begin{corollary}\label{cor:all-cardinalities}
+		For every cardinal $\lambda>\CC$, there exist
+		torsion-free abelian groups $G_1$ and $G_2$,
+		both of cardinality $\lambda$, such that
+		$G_1$ admits an Archimedean lattice order,
+		whereas $G_2$ admits no Archimedean lattice order.
+	\end{corollary}
+	
+	\begin{proof}
+		Let $G_1$ be a free abelian group of rank
+		$\lambda$. Equipped with the coordinatewise
+		order with respect to a free basis, $G_1$
+		is an Archimedean $\ell$-group of cardinality
+		$\lambda$.
+		
+		To construct $G_2$, let $G$, $B$ and $\mathcal M$
+		be as in the proof of Theorem~\ref{thm:main},
+		and let $H$ be a free abelian group of
 		rank $\lambda$. Put $B'=B\oplus H$.
 		Since every $M\in\mathcal M$ is a direct summand
 		of $B$, it is also a direct summand of $B'$.
 		Using the same primes $p_M$, we obtain
 		\[
-		G'=B'+\sum_{M\in\mathcal M}
+		G_2=B'+\sum_{M\in\mathcal M}
 		\sum_{n\geq1}p_M^{-n}M=G\oplus H.
 		\]
-		Clearly, $G'$ is a torsion-free abelian group
+		Clearly, $G_2$ is a torsion-free abelian group
 		of cardinality $\lambda$.
 		Moreover, Lemma~\ref{lem:prime-divisibility}
 		still applies to $B'$ and $\mathcal M$.
 		Thus the argument in Step~2 of the proof of
 		Theorem~\ref{thm:main} applies without change,
-		showing that $G'$ admits no Archimedean lattice order.
-	\end{remark}
+		showing that $G_2$ admits no Archimedean
+		lattice order.
+	\end{proof}
 	
-	%==================================================
 	\section{Conclusion}
-	%==================================================
 	
-	Theorem~\ref{thm:main} gives a negative
-	answer to the longstanding question of
-	Weinberg and Conrad concerning the existence
-	of Archimedean lattice orders on torsion-free
-	abelian groups.
-	In particular, it resolves Problem~1.7
-	of~\cite{BGKM2009} and Problem~16.47
-	of the \emph{Kourovka Notebook}~\cite{Kourovka2026}.
+	Theorem~\ref{thm:main} gives a negative answer to the problem posed by Birkhoff in 1942~\cite[Problem~9, p.~330]{Birkhoff1942} and subsequently raised by Weinberg and Conrad. 
+	The same problem appears as Problem~2
+	in~\cite{Martinez1989}, Problem~1.7
+	in~\cite{BGKM2009}, and Problem~16.47
+	in the \emph{Kourovka Notebook}~\cite{Kourovka2026}.
+	By establishing in ZFC that the least cardinality of a torsion-free abelian group admitting no Archimedean lattice order is $(2^{\aleph_0})^+$, we show that Birkhoff's original cardinality bound is optimal.
 	
-	More precisely, we have established in ZFC
-	that the least possible cardinality of
-	a torsion-free abelian group admitting no
-	Archimedean lattice order is exactly
-	\[
-	(2^{\aleph_0})^+.
-	\]
-	No assumption concerning the continuum
-	hypothesis is required.
-	
-	The result shows that, although torsion-freeness
-	completely characterizes the existence of
-	a compatible total order on an abelian group,
-	it does not characterize the existence of
-	an Archimedean lattice order.
-	Thus the Archimedean analogue of Levi's
-	orderability theorem fails, even at the
-	smallest cardinality at which a counterexample
-	can occur.
-	
-	The construction also illustrates how the
+	Moreover, Corollary~\ref{cor:all-cardinalities}
+	shows that, beyond the continuum, cardinality
+	alone does not determine the existence of an
+	Archimedean lattice order.
+	Our construction also illustrates how the
 	divisibility structure of an abstract abelian group
-	can impose restrictions on its possible lattice orders.
-	In particular, divisibility by distinct primes
-	provides a means of encoding prescribed rational
-	subspaces as $\ell$-subgroups of the rational hull.
-	This suggests a further structural problem:
-	to characterize those torsion-free abelian
-	groups that admit an Archimedean lattice order.
+	can impose restrictions on its possible lattice
+	orders.
 	
-	%==================================================
+	Although Birkhoff's problem is now settled,
+	the more general classification problem raised
+	by Martinez~\cite[p.~436]{Martinez1971}
+	and subsequently recorded by
+	Fuchs~\cite[Problem~13.6, p.~528]{Fuchs2015}
+	remains open: to characterize those torsion-free
+	abelian groups that admit an Archimedean lattice
+	order.
+	The interplay between divisibility and lattice
+	operations may provide a useful perspective
+	for further investigation of this problem.
+	
 	\section*{Declaration of AI assistance}
-	%==================================================
 	
-	This work was carried out with the assistance
-	of OpenAI's ChatGPT.
-	Generative artificial intelligence was used
-	in the mathematical investigation, including
-	the exploration of possible approaches,
-	the development and examination of the
-	counterexample and its proof, as well as
-	in the preparation of the manuscript.
-	Responsibility for the mathematical claims
-	and their verification rests with the
-	human authors.
+	OpenAI's ChatGPT was used as a research tool to assist the mathematical investigation underlying this work, including the exploration of possible approaches and the development of the counterexample and its proof.
+	
+	The authors directed the mathematical investigation, carefully checked each step of the proof, refined the mathematical arguments, conducted the literature review, and prepared the manuscript with AI assistance.
+	
+	As an additional verification, the main theorem was formalized in Lean~4, and the formalization successfully passed both Lean kernel checking and Comparator verification, relying only on the three standard Lean axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The complete formalization and verification records are available in the \href{https://github.com/vilsaya/Archimedean-Lattice-Orders}{GitHub repository}.
+	
+	The authors take full responsibility for the mathematical correctness of the results, the accuracy of the references, and the final content of the manuscript.
 	
 	\begin{thebibliography}{99}
+		\small
+		\setlength{\itemsep}{4pt}
+		\setlength{\parskip}{0pt}
 		
 		\bibitem{AndersonFeil1988}
 		M.~Anderson and T.~Feil,
 		\emph{Lattice-Ordered Groups: An Introduction},
 		Reidel Texts in the Mathematical Sciences,
-		vol.~4,
-		D.~Reidel Publishing Company,
-		Dordrecht, 1988.
+		vol.~4, D.~Reidel, Dordrecht, 1988.
 		\doi{10.1007/978-94-009-2871-8}.
+		
+		\bibitem{Armstrong1965}
+		J.~W.~Armstrong,
+		On the indecomposability of torsion-free abelian groups,
+		Proc. Amer. Math. Soc. \textbf{16} (1965), 323--325.
+		\doi{10.1090/S0002-9939-1965-0173706-9}.
+		
+		\bibitem{Birkhoff1942}
+		G.~Birkhoff,
+		Lattice-ordered groups,
+		Ann. of Math. (2) \textbf{43} (1942), 298--331.
+		\doi{10.2307/1968871}.
 		
 		\bibitem{Birkhoff1948}
 		G.~Birkhoff,
 		\emph{Lattice Theory},
 		revised ed.,
-		American Mathematical Society Colloquium Publications,
-		vol.~25,
-		American Mathematical Society, New York, 1948.
+		Amer. Math. Soc. Colloq. Publ.,
+		vol.~25, American Mathematical Society,
+		New York, 1948.
+		
+		\bibitem{BirkhoffPierce1956}
+		G.~Birkhoff and R.~S.~Pierce,
+		Lattice-ordered rings,
+		An. Acad. Brasil. Ci. \textbf{28} (1956), 41--69.
 		
 		\bibitem{BGKM2009}
 		V.~V.~Bludov, A.~M.~W.~Glass,
 		V.~M.~Kopytov, and N.~Ya.~Medvedev,
 		Unsolved problems in ordered and orderable groups,
-		arXiv:0906.2621 (2009).
-		\doi{10.48550/arXiv.0906.2621}.
+		preprint, 2009.
+		\href{https://arxiv.org/abs/0906.2621}
+		{arXiv:0906.2621}.
 		
 		\bibitem{Conrad1973}
 		P.~Conrad,
-		The hulls of representable $\ell$-groups and $f$-rings,
-		Journal of the Australian Mathematical Society
-		\textbf{16} (1973), 385--415.
+		The hulls of representable $\ell$-groups
+		and $f$-rings,
+		J. Austral. Math. Soc. \textbf{16} (1973), 385--415.
 		\doi{10.1017/S1446788700015391}.
+		
+		\bibitem{Dugas2004}
+		M.~Dugas,
+		Localizations of torsion-free abelian groups,
+		J. Algebra \textbf{278} (2004), 411--429.
+		\doi{10.1016/j.jalgebra.2003.12.023}.
+		
+		\bibitem{DumitrescuEtAl2001}
+		T.~Dumitrescu, Y.~Lequain, J.~L.~Mott,
+		and M.~Zafrullah,
+		Almost GCD domains of finite $t$-character,
+		J. Algebra \textbf{245} (2001), 161--181.
+		\doi{10.1006/jabr.2001.8917}.
+		
+		\bibitem{Fuchs2015}
+		L.~Fuchs,
+		\emph{Abelian Groups},
+		Springer Monographs in Mathematics,
+		Springer, Cham, 2015.
+		\doi{10.1007/978-3-319-19422-6}.
+		
+		\bibitem{Griffith1967}
+		P.~Griffith,
+		Purely indecomposable torsion-free groups,
+		Proc. Amer. Math. Soc. \textbf{18} (1967), 738--742.
+		\doi{10.2307/2035452}.
+		
+		\bibitem{Griffith1968}
+		P.~A.~Griffith,
+		Decomposition of pure subgroups of torsion free groups,
+		Illinois J. Math. \textbf{12} (1968), 433--438.
+		\doi{10.1215/ijm/1256054111}.
 		
 		\bibitem{Holder1901}
 		O.~H\"older,
-		Die Axiome der Quantit\"at und die Lehre
-		vom Mass,
-		Berichte \"uber die Verhandlungen der
-		K\"oniglich S\"achsischen Gesellschaft
-		der Wissenschaften zu Leipzig,
-		Mathematisch-Physische Klasse
-		\textbf{53} (1901), 1--64.
+		Die Axiome der Quantit\"at und die Lehre vom Mass,
+		Ber. Verh. K\"onigl. S\"achs. Ges. Wiss. Leipzig,
+		Math.-Phys. Kl. \textbf{53} (1901), 1--64.
 		
 		\bibitem{BlackSwamp}
 		W.~C.~Holland (ed.),
@@ -1230,31 +1413,115 @@ urlcolor=blue]{hyperref}
 		handwritten collection of problems,
 		Bowling Green State University,
 		Bowling Green, Ohio.
-		Problem~2, as recorded in
-		\cite[Problem~1.7]{BGKM2009}.
-		Digitized version available at
-		\url{https://math.nmsu.edu/blast-2021/}.
+		Problem~2, entry dated 18 May 1978.
+		\href{https://math.nmsu.edu/blast-2021/black-swamp/BlackSwampBook.pdf}
+		{Digitized manuscript, New Mexico State University}.
+		
+		\bibitem{HollandSzekely1992}
+		W.~C.~Holland and G.~J.~Sz\'ekely,
+		Lattice-ordered groups with a prescribed minimum
+		for given elements,
+		Algebra Universalis \textbf{29} (1992), 79--87.
+		\doi{10.1007/BF01190757}.
 		
 		\bibitem{Kourovka2026}
 		E.~I.~Khukhro and V.~D.~Mazurov (eds.),
 		\emph{Unsolved Problems in Group Theory:
 			The Kourovka Notebook},
-		21st ed.,
-		Sobolev Institute of Mathematics,
+		21st ed., Sobolev Institute of Mathematics,
 		Novosibirsk, 2026.
-		Problem~16.47, p.~106.
-		arXiv:1401.0300v51,
-		revised 30 November 2026.
-		\url{https://arxiv.org/abs/1401.0300v51}.
+		Revised 30 November 2026.
+		\href{https://arxiv.org/abs/1401.0300v51}
+		{arXiv:1401.0300v51}.
+		
+		\bibitem{Levi1913}
+		F.~W.~Levi,
+		Arithmetische Gesetze im Gebiete diskreter Gruppen,
+		Rend. Circ. Mat. Palermo \textbf{35} (1913), 225--236.
+		\doi{10.1007/BF03015602}.
 		
 		\bibitem{Levi1942}
 		F.~W.~Levi,
 		Ordered groups,
-		Proceedings of the Indian Academy of
-		Sciences, Section A
+		Proc. Indian Acad. Sci. Sect. A
 		\textbf{16} (1942), 256--263.
 		\doi{10.1007/BF03174799}.
 		
+		\bibitem{Martinez1971}
+		J.~Martinez,
+		Approximation by Archimedean lattice cones,
+		Pacific J. Math. \textbf{36} (1971), 427--437.
+		\doi{10.2140/pjm.1971.36.427}.
+		
+		\bibitem{Martinez1989}
+		A sampling of open problems,
+		in: J.~Martinez (ed.),
+		Ordered Algebraic Structures,
+		Mathematics and Its Applications, vol.~55,
+		Kluwer Academic Publishers, Dordrecht,
+		1989, pp.~263--274.
+		\doi{10.1007/978-94-009-2472-7}.
+		
+		\bibitem{Schlemmer2014}
+		T.~Schlemmer,
+		Linear extensions of partial orders on Abelian groups,
+		preprint, 2014.
+		\href{https://arxiv.org/abs/1106.3938v5}
+		{arXiv:1106.3938v5}.
+		
+		\bibitem{Weinberg1963}
+		E.~C.~Weinberg,
+		Free lattice-ordered abelian groups,
+		Math. Ann. \textbf{151} (1963), 187--199.
+		\doi{10.1007/BF01398232}.
+		
+		\bibitem{Wilson1976}
+		R.~R.~Wilson,
+		Lattice orderings on the real field,
+		Pacific J. Math. \textbf{63} (1976), 571--577.
+		\doi{10.2140/pjm.1976.63.571}.
+		
+		\bibitem{YangEmbedding2003}
+		Y.~C.~Yang,
+		Embedding of Archimedean sublattices in $\ell$-groups:
+		A structure theorem of semilattice groups,
+		Int. Math. J. \textbf{3} (2003), 549--553.
+		
+		\bibitem{YangLevi}
+		Y.~C.~Yang,
+		A new proof of Levi's theorem,
+		Int. Math. J. \textbf{4} (2003), 463--464.
+		
+		\bibitem{YangDirected2003}
+		Y.~C.~Yang,
+		Strongly first Archimedean weakly isolated
+		directed orderable groups,
+		Int. Math. J. \textbf{4} (2003), 465--468.
+		
+		\bibitem{YangNonlinear2004}
+		Y.~C.~Yang,
+		The existence and the number of Archimedean
+		non-linear lattice orders on some real subfields,
+		Int. Math. J. \textbf{5} (2004), 365--369.
+		
+		\bibitem{YangThesis}
+		Y.~C.~Yang,
+		\emph{$\ell$-Groups and B\'ezout Domains},
+		Ph.D. thesis, Universit\"at Stuttgart,
+		Stuttgart, 2006.
+		\url{https://d-nb.info/979040248/34}.
+		
+		\bibitem{YangAlmost}
+		Y.~C.~Yang,
+		Some remarks on almost $\ell$-groups,
+		Arch. Math. (Basel) \textbf{91} (2008), 392--398.
+		\doi{10.1007/s00013-008-2853-z}.
+		
+		\bibitem{YangZafrullah2011}
+		Y.~C.~Yang and M.~Zafrullah,
+		Bases of pre-Riesz groups and Conrad's F-condition,
+		Arab. J. Sci. Eng. \textbf{36} (2011), 1047--1061.
+		\doi{10.1007/s13369-011-0093-1}.
 	\end{thebibliography}
 	
 \end{document}

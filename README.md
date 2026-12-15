@@ -1,8 +1,7 @@
-# Archimedean-Lattice-Orders
+# A Torsion-Free Abelian Group with No Archimedean Lattice Order
 
-Archimedean lattice orders on torsion-free abelian groups:
-manuscript and Lean formalization.
-
+Manuscript and Lean 4 formalization of a solution to Problem 16.47
+of the Kourovka Notebook.
 
 ## Preprint
 

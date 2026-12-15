@@ -1,7 +1,9 @@
 # A Torsion-Free Abelian Group with No Archimedean Lattice Order
 
-Manuscript and Lean 4 formalization of a solution to Problem 16.47
-of the Kourovka Notebook.
+Manuscript and Lean 4 formalization of a negative solution to
+the problem posed by Birkhoff in 1942, subsequently raised by
+Weinberg and Conrad, and recorded as Problem 16.47 in the
+*Kourovka Notebook*.
 
 ## Preprint
 
